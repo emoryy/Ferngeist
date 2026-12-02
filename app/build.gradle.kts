@@ -18,6 +18,15 @@ val hasReleaseSigning =
         !releaseKeyAlias.isNullOrBlank() &&
         !releaseKeyPassword.isNullOrBlank()
 
+// Fork key shared by debug and local release builds, so a build from any machine can update the installed app.
+val forkKeyDir = File(System.getProperty("user.home"), ".android-keys")
+val forkKeystore = File(forkKeyDir, "ferngeist.jks")
+val forkKeyPass = File(forkKeyDir, "ferngeist.pass")
+val hasForkSigning = forkKeystore.isFile && forkKeyPass.isFile
+if (!hasForkSigning) {
+    logger.warn("~/.android-keys/ferngeist.{jks,pass} missing: builds are not signed with the fork key")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.fromTarget("17")
@@ -45,7 +54,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.tamimarafat.ferngeist"
+        applicationId = "hu.emoryy.ferngeist"
         minSdk = 30
         targetSdk = 37
         // Release version. Bump versionName and versionCode together when cutting a
@@ -73,14 +82,29 @@ android {
                 keyPassword = releaseKeyPassword!!
             }
         }
+        if (hasForkSigning) {
+            create("fork") {
+                storeFile = forkKeystore
+                storePassword = forkKeyPass.readText().trim()
+                keyAlias = "ferngeist"
+                keyPassword = storePassword
+            }
+        }
     }
 
     buildTypes {
+        debug {
+            if (hasForkSigning) {
+                signingConfig = signingConfigs.getByName("fork")
+            }
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
+            } else if (hasForkSigning) {
+                signingConfig = signingConfigs.getByName("fork")
             }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
