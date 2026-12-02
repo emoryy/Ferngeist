@@ -83,8 +83,9 @@ private const val STEP_CARD_MIN_ALPHA = 0.6f
 fun AddGatewayScreen(
     onNavigateBack: () -> Unit,
     viewModel: AddGatewayViewModel,
+    onGatewayPaired: (String) -> Unit = { onNavigateBack() },
 ) {
-    val ui = rememberAddGatewayUi(viewModel, onNavigateBack)
+    val ui = rememberAddGatewayUi(viewModel, onNavigateBack, onGatewayPaired)
 
     if (viewModel.isEditMode) {
         EditGatewayScreen(
@@ -219,6 +220,7 @@ private fun AddGatewayPairingDialogHost(
 private fun rememberAddGatewayUi(
     viewModel: AddGatewayViewModel,
     onNavigateBack: () -> Unit,
+    onGatewayPaired: (String) -> Unit,
 ): AddGatewayUi {
     val name by viewModel.name.collectAsState()
     val scheme by viewModel.scheme.collectAsState()
@@ -234,6 +236,7 @@ private fun rememberAddGatewayUi(
         viewModel.events.collect { event ->
             when (event) {
                 AddGatewayEvent.GatewaySaved -> onNavigateBack()
+                is AddGatewayEvent.GatewayPaired -> onGatewayPaired(event.gatewayId)
                 is AddGatewayEvent.ShowError -> snackbarHostState.showSnackbar(event.message)
             }
         }

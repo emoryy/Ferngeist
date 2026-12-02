@@ -174,6 +174,11 @@ class ServerListViewModel
                 .getGateways()
                 .map { gateways -> gateways.size }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+        val soleGatewayId: StateFlow<String?> =
+            repos.gatewaySourceRepository
+                .getGateways()
+                .map { gateways -> gateways.singleOrNull()?.id }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
         val projectDiscoveryAllowed = projectCatalog.discoveryAllowed
         val projects: StateFlow<List<ProjectSummary>> =
             combine(projectCatalog.state, projectDiscoveryAllowed) { state, allowed ->

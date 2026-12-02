@@ -39,6 +39,11 @@
     <string name="serverlist_empty_title">No agents yet</string>
     <string name="serverlist_empty_body">Add an agent manually or pair a gateway to build your launch list.</string>
     <string name="serverlist_empty_action">Pair your first gateway</string>
+    <string name="serverlist_empty_paired_title">No agents added yet</string>
+    <string name="serverlist_empty_paired_body_one">Your gateway is paired. Pick which of its agents to add to your launch list.</string>
+    <string name="serverlist_empty_paired_body_many">Your gateways are paired. Pick one, then choose which of its agents to add to your launch list.</string>
+    <string name="serverlist_empty_paired_action_one">Add agents from gateway</string>
+    <string name="serverlist_empty_paired_action_many">Choose a gateway</string>
     <string name="serverlist_fab_add">Add server or gateway</string>
     <string name="serverlist_resume_sessions">Resume sessions</string>
     <string name="serverlist_section_agents">Agents</string>

@@ -328,7 +328,8 @@ class AddGatewayViewModel
                 )
             gatewaySourceRepository.addGateway(gateway)
             _uiState.value = _uiState.value.copy(isSaving = false)
-            _events.emit(AddGatewayEvent.GatewaySaved)
+            // A fresh pairing has no agents on the launch list yet, so the next step is its catalog.
+            _events.emit(if (isEditMode) AddGatewayEvent.GatewaySaved else AddGatewayEvent.GatewayPaired(gateway.id))
         }
 
         private fun loadExisting(id: String) {
@@ -362,6 +363,10 @@ class AddGatewayViewModel
 
 sealed interface AddGatewayEvent {
     data object GatewaySaved : AddGatewayEvent
+
+    data class GatewayPaired(
+        val gatewayId: String,
+    ) : AddGatewayEvent
 
     data class ShowError(
         val message: String,

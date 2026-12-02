@@ -77,6 +77,7 @@ typealias QuickChatSheetSlot = @Composable (
 private data class ServerListScreenState(
     val servers: List<LaunchableTarget>,
     val gatewayCount: Int,
+    val soleGatewayId: String?,
     val uiState: ServerListUiState,
     val isLoading: Boolean,
     val recentSessions: List<RecentSession>,
@@ -94,6 +95,7 @@ private data class ServerListScreenState(
 private fun rememberServerListState(viewModel: ServerListViewModel): ServerListScreenState {
     val servers by viewModel.servers.collectAsStateWithLifecycle()
     val gatewayCount by viewModel.gatewayCount.collectAsStateWithLifecycle()
+    val soleGatewayId by viewModel.soleGatewayId.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     val recentSessions by viewModel.recentSessions.collectAsStateWithLifecycle()
@@ -105,6 +107,7 @@ private fun rememberServerListState(viewModel: ServerListViewModel): ServerListS
     return ServerListScreenState(
         servers = servers,
         gatewayCount = gatewayCount,
+        soleGatewayId = soleGatewayId,
         uiState = uiState,
         isLoading = isLoading,
         recentSessions = recentSessions,
@@ -128,6 +131,7 @@ fun ServerListScreen(
     onNavigateToAddServer: () -> Unit,
     onNavigateToPairGateway: () -> Unit,
     onNavigateToGateways: () -> Unit,
+    onNavigateToGatewayAgents: (String) -> Unit,
     onNavigateToEditServer: (LaunchableTarget) -> Unit,
     onNavigateToSessions: (String, String, List<SessionSummary>, Boolean) -> Unit,
     onResumeSession: (RecentSession) -> Unit,
@@ -147,6 +151,13 @@ fun ServerListScreen(
     }
     val servers = screenState.servers
     val gatewayCount = screenState.gatewayCount
+    val soleGatewayId = screenState.soleGatewayId
+    val onAddFromGateway: () -> Unit =
+        if (soleGatewayId != null) {
+            { onNavigateToGatewayAgents(soleGatewayId) }
+        } else {
+            onNavigateToGateways
+        }
     val installingAgents by viewModel.agentInstallations.collectAsStateWithLifecycle(emptyMap())
     val uiState = screenState.uiState.copy(installingAgents = installingAgents)
     val isLoading = screenState.isLoading
@@ -194,6 +205,7 @@ fun ServerListScreen(
         refreshing = refreshingGateways.isNotEmpty(),
         onNavigateToGateways = onNavigateToGateways,
         onNavigateToPairGateway = onNavigateToPairGateway,
+        onAddFromGateway = onAddFromGateway,
         onNavigateToAddServer = onNavigateToAddServer,
         isLoading = isLoading,
         servers = servers,
@@ -241,6 +253,7 @@ private fun ServerListScaffold(
     quickChatAvailable: Boolean,
     onNavigateToGateways: () -> Unit,
     onNavigateToPairGateway: () -> Unit,
+    onAddFromGateway: () -> Unit,
     onNavigateToAddServer: () -> Unit,
     isLoading: Boolean,
     servers: List<LaunchableTarget>,
@@ -308,6 +321,7 @@ private fun ServerListScaffold(
                 onEdit = onEdit,
                 onDelete = onDelete,
                 onPairGateway = onNavigateToPairGateway,
+                onAddFromGateway = onAddFromGateway,
                 sharedTransitionScope = sharedTransitionScope,
                 animatedContentScope = animatedContentScope,
             )
@@ -489,6 +503,7 @@ private fun ServerListContent(
     onEdit: (LaunchableTarget) -> Unit,
     onDelete: (String) -> Unit,
     onPairGateway: () -> Unit,
+    onAddFromGateway: () -> Unit,
     sharedTransitionScope: SharedTransitionScope,
     animatedContentScope: AnimatedContentScope,
 ) {
@@ -504,7 +519,9 @@ private fun ServerListContent(
                     heroSession = heroSession,
                     olderSessions = olderSessions,
                     onResumeSession = onResumeSession,
+                    gatewayCount = gatewayCount,
                     onPairGateway = onPairGateway,
+                    onAddFromGateway = onAddFromGateway,
                     sharedTransitionScope = sharedTransitionScope,
                     animatedContentScope = animatedContentScope,
                 )
@@ -540,7 +557,9 @@ private fun EmptyServerContent(
     heroSession: RecentSession?,
     olderSessions: List<RecentSession>,
     onResumeSession: (RecentSession) -> Unit,
+    gatewayCount: Int,
     onPairGateway: () -> Unit,
+    onAddFromGateway: () -> Unit,
     sharedTransitionScope: SharedTransitionScope,
     animatedContentScope: AnimatedContentScope,
 ) {
@@ -573,7 +592,9 @@ private fun EmptyServerContent(
             )
         }
         EmptyServerList(
+            gatewayCount = gatewayCount,
             onPairGateway = onPairGateway,
+            onAddFromGateway = onAddFromGateway,
             modifier = Modifier.padding(horizontal = 16.dp),
         )
         Spacer(modifier = Modifier.height(96.dp))
@@ -583,25 +604,43 @@ private fun EmptyServerContent(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun EmptyServerList(
+    gatewayCount: Int,
     onPairGateway: () -> Unit,
+    onAddFromGateway: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val paired = gatewayCount > 0
     // Lowest tone, like the agents sheet it stands in for: the scaffold behind is Low.
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         modifier = modifier.fillMaxWidth(),
     ) {
-        // In the empty state, pairing a gateway is the hero action.
+        // The hero action is the next missing step: pair a gateway, or add agents from a paired one.
         ErrorStateCard(
-            headline = stringResource(R.string.serverlist_empty_title),
-            body = stringResource(R.string.serverlist_empty_body),
+            headline =
+                stringResource(if (paired) R.string.serverlist_empty_paired_title else R.string.serverlist_empty_title),
+            body =
+                stringResource(
+                    when {
+                        !paired -> R.string.serverlist_empty_body
+                        gatewayCount == 1 -> R.string.serverlist_empty_paired_body_one
+                        else -> R.string.serverlist_empty_paired_body_many
+                    },
+                ),
             icon = Icons.Default.SmartToy,
             medallionContainer = MaterialTheme.colorScheme.primaryContainer,
             medallionContent = MaterialTheme.colorScheme.onPrimaryContainer,
             medallionShape = MaterialShapes.Cookie9Sided.toShape(),
-            ctaLabel = stringResource(R.string.serverlist_empty_action),
-            onCta = onPairGateway,
+            ctaLabel =
+                stringResource(
+                    when {
+                        !paired -> R.string.serverlist_empty_action
+                        gatewayCount == 1 -> R.string.serverlist_empty_paired_action_one
+                        else -> R.string.serverlist_empty_paired_action_many
+                    },
+                ),
+            onCta = if (paired) onAddFromGateway else onPairGateway,
             ctaIsHero = true,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 32.dp),
         )

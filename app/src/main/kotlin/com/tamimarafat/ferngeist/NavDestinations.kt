@@ -154,6 +154,7 @@ private fun CompactServerList(
         onNavigateToAddServer = { navController.navigate("add_server") },
         onNavigateToPairGateway = { navController.navigate(ADD_GATEWAY_ROUTE) },
         onNavigateToGateways = { navController.navigate("gateways") },
+        onNavigateToGatewayAgents = { gatewayId -> navController.navigate("gateway_agents/$gatewayId") },
         onNavigateToEditServer = { server ->
             when (server) {
                 is LaunchableTarget.GatewayAgent ->
@@ -217,6 +218,7 @@ private fun WorkspaceServerList(
                 onNavigateToAddServer = { navController.navigate("add_server") },
                 onNavigateToPairGateway = { navController.navigate(ADD_GATEWAY_ROUTE) },
                 onNavigateToGateways = { navController.navigate("gateways") },
+                onNavigateToGatewayAgents = { gatewayId -> navController.navigate("gateway_agents/$gatewayId") },
                 onNavigateToEditServer = { server ->
                     when (server) {
                         is LaunchableTarget.GatewayAgent ->
@@ -325,6 +327,11 @@ private fun NavGraphBuilder.addGatewayDestination(navController: NavHostControll
             AddGatewayScreen(
                 onNavigateBack = navController.popIfResumed(),
                 viewModel = viewModel,
+                onGatewayPaired = { gatewayId ->
+                    navController.navigate("gateway_agents/$gatewayId") {
+                        popUpTo(ADD_GATEWAY_ROUTE) { inclusive = true }
+                    }
+                },
             )
         }
     }
