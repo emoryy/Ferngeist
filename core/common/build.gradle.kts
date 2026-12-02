@@ -48,7 +48,7 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.foundation)
-    implementation(libs.androidx.material.icons.extended)
+    implementation(projects.core.icons)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.compose.material3.adaptive)
     implementation(libs.androidx.window)

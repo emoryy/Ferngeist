@@ -31,6 +31,7 @@ include(":feature:serverlist")
 include(":feature:sessionlist")
 include(":feature:chat")
 include(":core:git")
+include(":core:icons")
 include(":e2e")
 include(":konsist")
 

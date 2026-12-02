@@ -78,7 +78,7 @@ dependencies {
     implementation(libs.androidx.compose.material3.adaptive.layout)
     implementation(libs.androidx.compose.material3.adaptive.navigation)
     implementation(libs.androidx.window)
-    implementation(libs.androidx.material.icons.extended)
+    implementation(projects.core.icons)
     implementation(libs.androidx.compose.animation)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)

@@ -48,10 +48,13 @@ class ConventionsTest {
 
     @Test
     fun properties_useLowerCamelOrUpperSnakeForConstants() {
-        Konsist.scopeFromProduction().properties().assertTrue {
-            it.hasNameMatching(lowerCamel) ||
-                (it.hasModifier(KoModifier.CONST) && it.hasNameMatching(upperSnake))
-        }
+        Konsist.scopeFromProduction().properties()
+            // Vendored Material icons keep the upstream names (Icons.Rounded.SmartToy).
+            .filterNot { it.path.contains("/core/icons/") }
+            .assertTrue {
+                it.hasNameMatching(lowerCamel) ||
+                    (it.hasModifier(KoModifier.CONST) && it.hasNameMatching(upperSnake))
+            }
     }
 
     @Test
