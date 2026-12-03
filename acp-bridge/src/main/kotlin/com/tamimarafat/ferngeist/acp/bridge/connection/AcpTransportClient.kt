@@ -149,17 +149,6 @@ internal class AcpTransportClient(
         deferConnectedState = false
     }
 
-    /**
-     * Writes a ping on the open socket. After the process was frozen or the network
-     * changed, the socket can still read Connected while its peer is gone; a write
-     * draws the reset at once, where the next scheduled ping could be 15s away.
-     * The reset surfaces through the transport's onError/onClose and the reconnect
-     * path. A live peer just answers with a pong, which the session drops.
-     */
-    fun probe() {
-        socket.probe()
-    }
-
     @OptIn(UnstableApi::class)
     @Suppress("TooGenericExceptionCaught")
     private suspend fun connectInternal(

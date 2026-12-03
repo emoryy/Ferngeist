@@ -13,7 +13,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession
 import io.ktor.client.plugins.websocket.webSocketSession
 import io.ktor.client.request.url
-import io.ktor.websocket.Frame
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.launch
@@ -141,10 +140,6 @@ internal class AcpSocket(
         ignoreTransportCallbacks = true
         onTermination(resetState, error)
         ignoreTransportCallbacks = false
-    }
-
-    fun probe() {
-        activeWebSocket?.outgoing?.trySend(Frame.Ping(ByteArray(0)))
     }
 
     fun discardClient() {

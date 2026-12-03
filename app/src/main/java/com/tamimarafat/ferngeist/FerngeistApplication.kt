@@ -114,12 +114,9 @@ class FerngeistApplication : Application() {
                 }
             }
         }
-        // Main: the hub's chat table is confined to the main thread.
-        appScope.launch(Dispatchers.Main) {
-            appForegroundState.isForeground.collect { foreground ->
-                if (foreground) chatConnectionHub.probeConnections()
-            }
-        }
+        // No ping probe on return to the foreground: Ktor's OkHttp engine cannot send Ping
+        // frames and closes the socket with 1011 "Client failure" instead. OkHttp's own ping
+        // (GatewayHttpClient) finds a dead peer within one interval.
         refreshProjectsWhenVisible()
     }
 

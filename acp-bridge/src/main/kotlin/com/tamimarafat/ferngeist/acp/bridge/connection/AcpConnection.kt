@@ -283,9 +283,6 @@ class AcpConnection(
         sessionsToRestore.clear()
     }
 
-    /** Writes a ping so a socket whose peer vanished fails now; see [AcpTransportClient.probe]. */
-    fun probeConnection() = transportClient.probe()
-
     /**
      * Hard release: cancels any reconnect loop and wipes sessions and the SDK
      * protocol via [disconnect]. The WebSocket client is process-wide, so there is

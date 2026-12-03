@@ -360,11 +360,6 @@ class ChatConnectionHub(
                 }
             }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
-    /** Pings every connected transport so one whose peer vanished while backgrounded fails now. */
-    fun probeConnections() {
-        allManagers().forEach { it.probeConnection() }
-    }
-
     /**
      * Hangs up every transport and cancels its reconnect, so [anyActive] goes idle and
      * nothing restarts the foreground service. Entries stay, so an open chat can reconnect.
