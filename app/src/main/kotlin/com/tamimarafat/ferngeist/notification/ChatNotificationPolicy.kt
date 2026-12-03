@@ -48,7 +48,10 @@ internal class ChatNotificationPolicy {
                     clear(scope, Purpose.FAILURE)
                 }
                 if (newOutcome) endTurn(scope, nowMs)
-                if (scope is ChatCardScope.Local) reconcileManual(id, turn, previous, previousVisible, newOutcome)
+                // Gateway chats too: without a UnifiedPush distributor no push ever arrives, while the
+                // foreground service keeps the socket, so the app sees the turn end itself. A push for
+                // the same turn lands on the same card key and replaces the card instead of adding one.
+                reconcileManual(id, turn, previous, previousVisible, newOutcome)
             }
             clearWithdrawnApprovals(previousTurns)
             reconcileRemote(nowMs)

@@ -4,6 +4,7 @@ import android.app.NotificationManager
 import android.content.Context
 import android.os.Bundle
 import android.os.SystemClock
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.tamimarafat.ferngeist.AppForegroundState
 import com.tamimarafat.ferngeist.R
@@ -32,6 +33,7 @@ internal class ChatNotifications
         private val policy = ChatNotificationPolicy()
         private val approvalRenewals = mutableMapOf<CardKey, Job>()
         private lateinit var appScope: CoroutineScope
+        private var lastTurnSummary = ""
 
         fun start(scope: CoroutineScope) {
             appScope = scope
@@ -54,7 +56,18 @@ internal class ChatNotifications
         private fun updateLocal() {
             val inForeground = foreground.isForeground.value
             val visible = if (inForeground) hub.openChatIds.value else emptySet()
-            publish(policy.updateLocal(hub.liveTurns.value, visible, SystemClock.elapsedRealtime(), inForeground))
+            val turns = hub.liveTurns.value
+            // When a turn's end is seen, and whether the app was in the foreground then, decides
+            // whether a card is posted; logged on change only.
+            val summary =
+                turns.joinToString(prefix = "fg=$inForeground visible=${visible.size} ") {
+                    "${it.presence.sessionId.take(8)}=${it.status}"
+                }
+            if (summary != lastTurnSummary) {
+                lastTurnSummary = summary
+                Log.i(TAG, "turns $summary")
+            }
+            publish(policy.updateLocal(turns, visible, SystemClock.elapsedRealtime(), inForeground))
         }
 
         private fun publish(changes: List<CardChange>) {
@@ -102,6 +115,7 @@ internal class ChatNotifications
 
         private fun post(card: CardChange.Post) {
             val purpose = card.key.purpose
+            Log.i(TAG, "post $purpose channel=${purpose.channelId} silent=${card.silent}")
             val title = notificationTitle(card)
             val body = notificationBody(card)
             val branch = card.gateway?.branch ?: card.target?.cwd?.let(::worktreeBranchOf)
@@ -147,6 +161,7 @@ internal class ChatNotifications
 
         private companion object {
             const val APPROVAL_RENEW_AFTER_MS = APPROVAL_LIFETIME_MS - 300_000L
+            const val TAG = "FerngeistNotify"
             const val CHAT_CARD_ID = 4
             const val CHAT_ID_EXTRA = "com.tamimarafat.ferngeist.notification.CHAT_ID"
         }

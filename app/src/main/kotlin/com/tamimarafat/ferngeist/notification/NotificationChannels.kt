@@ -12,14 +12,21 @@ import com.tamimarafat.ferngeist.R
 internal const val ALERTS_CHANNEL_ID = "ferngeist_push"
 
 /**
- * Quiet channel for routine updates (completed turns). Separate channel — not just a lower
+ * Heads-up channel for finished turns: the user typically sends a prompt, puts the phone away and
+ * waits for this one. Separate from [ALERTS_CHANNEL_ID] so its sound and vibration can be set apart
+ * from permission requests in the system settings.
+ */
+internal const val TURN_FINISHED_CHANNEL_ID = "ferngeist_turn_finished"
+
+/**
+ * Quiet channel for routine updates (progress). Separate channel — not just a lower
  * per-notification priority — because on Android O+ the channel's importance is what decides
  * heads-up/sound, and importance is fixed once a channel is created.
  */
 internal const val UPDATES_CHANNEL_ID = "ferngeist_push_updates"
 
 /**
- * Creates both card channels if they don't already exist. Safe to call repeatedly. Created
+ * Creates the card channels if they don't already exist. Safe to call repeatedly. Created
  * eagerly at app start before either notification service can post.
  */
 internal fun ensureNotificationChannels(context: Context) {
@@ -40,6 +47,16 @@ internal fun ensureNotificationChannels(context: Context) {
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply {
             description = context.getString(R.string.push_channel_updates_description)
+        },
+    )
+    manager.createNotificationChannel(
+        NotificationChannel(
+            TURN_FINISHED_CHANNEL_ID,
+            context.getString(R.string.push_channel_turn_finished_name),
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = context.getString(R.string.push_channel_turn_finished_description)
+            enableVibration(true)
         },
     )
 }

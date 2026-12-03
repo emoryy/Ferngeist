@@ -22,7 +22,7 @@ class ChatNotificationPolicyTest {
             )
         val post = changes.filterIsInstance<CardChange.Post>().single()
         assertEquals("c", post.target?.sessionId)
-        assertTrue(post.silent)
+        assertEquals(false, post.silent)
         assertEquals(Purpose.COMPLETION, post.key.purpose)
     }
 
@@ -82,7 +82,7 @@ class ChatNotificationPolicyTest {
         assertEquals(first.key, policy.acceptGateway(progress.copy(body = "Editing"), 100).post().key)
         val ended = policy.acceptGateway(push(Purpose.COMPLETION), 200)
         assertTrue(CardChange.Cancel(first.key) in ended)
-        assertTrue(ended.post().silent)
+        assertEquals(false, ended.post().silent)
         assertTrue(policy.acceptGateway(progress, 14_200).isEmpty())
         assertEquals(first.key, policy.acceptGateway(progress, 15_200).post().key)
     }
@@ -181,6 +181,35 @@ class ChatNotificationPolicyTest {
         policy.updateLocal(emptyList(), emptySet(), 1, foreground = true)
         assertTrue(policy.acceptGateway(event, 2).isEmpty())
     }
+
+    @Test
+    fun completion_gatewayChatSeenLocally_alertsWhenUnattended() {
+        val post = policy.updateLocal(listOf(gatewayDone()), emptySet(), 0, foreground = false).post()
+        assertEquals(Purpose.COMPLETION, post.key.purpose)
+        assertEquals(ChatCardScope.Gateway("gateway", "a"), post.key.scope)
+        assertEquals(false, post.silent)
+    }
+
+    @Test
+    fun completion_gatewayPushAfterLocalCard_reusesTheCardKey() {
+        val local = policy.updateLocal(listOf(gatewayDone()), emptySet(), 0, foreground = false).post()
+        assertEquals(local.key, policy.acceptGateway(push(Purpose.COMPLETION), 1).post().key)
+    }
+
+    @Test
+    fun approval_gatewayChatSeenLocally_alertsWhenUnattended() {
+        val pending = LiveTurn(ChatPresence("local", "a", gatewaySourceId = "gateway"), TurnStatus.NEEDS_ATTENTION)
+        val post = policy.updateLocal(listOf(pending), emptySet(), 0, foreground = false).post()
+        assertEquals(Purpose.APPROVAL, post.key.purpose)
+        assertEquals(false, post.silent)
+    }
+
+    private fun gatewayDone() =
+        LiveTurn(
+            ChatPresence("local", "a", gatewaySourceId = "gateway"),
+            TurnStatus.FINISHED,
+            outcomeId = LiveTurn.OutcomeId(1, 1),
+        )
 
     private fun pending() = LiveTurn(ChatPresence("local", "a"), TurnStatus.NEEDS_ATTENTION)
 

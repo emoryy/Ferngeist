@@ -19,7 +19,7 @@ internal enum class Purpose(
     PROGRESS(UPDATES_CHANNEL_ID, quiet = true, R.string.push_default_body),
     APPROVAL(ALERTS_CHANNEL_ID, quiet = false, R.string.live_update_needs_you_alert),
     FAILURE(ALERTS_CHANNEL_ID, quiet = false, R.string.notification_turn_failed),
-    COMPLETION(UPDATES_CHANNEL_ID, quiet = true, R.string.notification_turn_finished),
+    COMPLETION(TURN_FINISHED_CHANNEL_ID, quiet = false, R.string.notification_turn_finished),
     OTHER(UPDATES_CHANNEL_ID, quiet = false, R.string.push_default_body),
     ;
 
