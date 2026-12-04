@@ -80,17 +80,6 @@ object SessionMessageReducer {
         nowMs: Long? = null,
     ): ReducerResult =
         when (event) {
-            is AppSessionEvent.UserMessage ->
-                ReducerResult(
-                    messages =
-                        appendUserText(
-                            messages,
-                            event.content(),
-                            event.append,
-                            event.timestampMs,
-                        ),
-                    toolCallIndex = toolCallIndex,
-                )
             is AppSessionEvent.AgentMessage ->
                 appendText(
                     messages,
@@ -117,22 +106,24 @@ object SessionMessageReducer {
                 updateToolCallPermission(messages, toolCallIndex, event)
             is AppSessionEvent.ToolPermissionResolved ->
                 clearToolCallPermission(messages, toolCallIndex, event.toolCallId)
-            is AppSessionEvent.PlanUpdated ->
-                ReducerResult(
-                    messages = updatePlan(messages, event.entries, event.timestampMs, nowMs),
-                    toolCallIndex = toolCallIndex,
-                )
-            is AppSessionEvent.CompactionUpdated ->
-                ReducerResult(messages = upsertCompaction(messages, event, nowMs), toolCallIndex = toolCallIndex)
-            is AppSessionEvent.TurnComplete ->
-                ReducerResult(
-                    messages = failUnfinishedToolCalls(finishStreaming(messages)),
-                    toolCallIndex = toolCallIndex,
-                )
-            is AppSessionEvent.PromptDelivered ->
-                ReducerResult(messages = messages.confirmingDelivery(event.clientId), toolCallIndex = toolCallIndex)
             else ->
-                ReducerResult(messages = messages, toolCallIndex = toolCallIndex)
+                ReducerResult(messages = reduceMessages(messages, event, nowMs), toolCallIndex = toolCallIndex)
+        }
+
+    /** The events that change only the messages, never the tool-call index. */
+    private fun reduceMessages(
+        messages: List<ChatMessage>,
+        event: AppSessionEvent,
+        nowMs: Long?,
+    ): List<ChatMessage> =
+        when (event) {
+            is AppSessionEvent.UserMessage ->
+                appendUserText(messages, event.content(), event.append, event.timestampMs)
+            is AppSessionEvent.PlanUpdated -> updatePlan(messages, event.entries, event.timestampMs, nowMs)
+            is AppSessionEvent.CompactionUpdated -> upsertCompaction(messages, event, nowMs)
+            is AppSessionEvent.TurnComplete -> failUnfinishedToolCalls(finishStreaming(messages))
+            is AppSessionEvent.PromptDelivered -> messages.confirmingDelivery(event.clientId)
+            else -> messages
         }
 
     fun startStreaming(messages: List<ChatMessage>): List<ChatMessage> {
@@ -314,64 +305,6 @@ object SessionMessageReducer {
                 isStreaming = true,
             )
         return mutableMessages.build()
-    }
-
-    /**
-     * A compaction notice patches the compaction it names, wherever it is in the transcript;
-     * an unknown id appends one to the trailing reply, or to a new one after a prompt. It never
-     * opens a reply for streaming: a compaction between turns is no sign the agent is working.
-     */
-    private fun upsertCompaction(
-        messages: List<ChatMessage>,
-        event: AppSessionEvent.CompactionUpdated,
-        nowMs: Long?,
-    ): List<ChatMessage> {
-        for (messageIndex in messages.indices.reversed()) {
-            val message = messages[messageIndex]
-            val segmentIndex = message.segments.indexOfFirst { it.compaction?.compactionId == event.compactionId }
-            if (segmentIndex == -1) continue
-            val segment = message.segments[segmentIndex]
-            val compaction = checkNotNull(segment.compaction)
-            val patched =
-                compaction.copy(
-                    status = event.status ?: compaction.status,
-                    summary = event.summary.applyTo(compaction.summary),
-                    error = event.error.applyTo(compaction.error),
-                )
-            return messages
-                .mutableCopy()
-                .apply {
-                    this[messageIndex] =
-                        message.copy(
-                            segments = message.segments.replacingAt(segmentIndex, segment.copy(compaction = patched)),
-                        )
-                }.build()
-        }
-        val segment =
-            AssistantSegment(
-                kind = AssistantSegment.Kind.COMPACTION,
-                compaction =
-                    CompactionDisplay(
-                        compactionId = event.compactionId,
-                        status = event.status ?: CompactionDisplay.Status.IN_PROGRESS,
-                        summary = event.summary.applyTo(null),
-                        error = event.error.applyTo(null),
-                    ),
-                receivedAtMs = nowMs,
-            )
-        val last = messages.lastOrNull()
-        return if (last?.role == ChatMessage.Role.ASSISTANT) {
-            messages
-                .mutableCopy()
-                .apply {
-                    this[lastIndex] =
-                        last.copy(
-                            segments = last.segments.adding(segment),
-                        )
-                }.build()
-        } else {
-            messages + ChatMessage(role = ChatMessage.Role.ASSISTANT, segments = persistentListOf(segment))
-        }
     }
 
     private fun upsertToolCall(
@@ -661,6 +594,64 @@ object SessionMessageReducer {
         return messages.map { message ->
             if (message.needsTurnCloseRewrite()) message.closedByTurnClose() else message
         }
+    }
+}
+
+/**
+ * A compaction notice patches the compaction it names, wherever it is in the transcript;
+ * an unknown id appends one to the trailing reply, or to a new one after a prompt. It never
+ * opens a reply for streaming: a compaction between turns is no sign the agent is working.
+ */
+private fun upsertCompaction(
+    messages: List<ChatMessage>,
+    event: AppSessionEvent.CompactionUpdated,
+    nowMs: Long?,
+): List<ChatMessage> {
+    for (messageIndex in messages.indices.reversed()) {
+        val message = messages[messageIndex]
+        val segmentIndex = message.segments.indexOfFirst { it.compaction?.compactionId == event.compactionId }
+        if (segmentIndex == -1) continue
+        val segment = message.segments[segmentIndex]
+        val compaction = checkNotNull(segment.compaction)
+        val patched =
+            compaction.copy(
+                status = event.status ?: compaction.status,
+                summary = event.summary.applyTo(compaction.summary),
+                error = event.error.applyTo(compaction.error),
+            )
+        return messages
+            .mutableCopy()
+            .apply {
+                this[messageIndex] =
+                    message.copy(
+                        segments = message.segments.replacingAt(segmentIndex, segment.copy(compaction = patched)),
+                    )
+            }.build()
+    }
+    val segment =
+        AssistantSegment(
+            kind = AssistantSegment.Kind.COMPACTION,
+            compaction =
+                CompactionDisplay(
+                    compactionId = event.compactionId,
+                    status = event.status ?: CompactionDisplay.Status.IN_PROGRESS,
+                    summary = event.summary.applyTo(null),
+                    error = event.error.applyTo(null),
+                ),
+            receivedAtMs = nowMs,
+        )
+    val last = messages.lastOrNull()
+    return if (last?.role == ChatMessage.Role.ASSISTANT) {
+        messages
+            .mutableCopy()
+            .apply {
+                this[lastIndex] =
+                    last.copy(
+                        segments = last.segments.adding(segment),
+                    )
+            }.build()
+    } else {
+        messages + ChatMessage(role = ChatMessage.Role.ASSISTANT, segments = persistentListOf(segment))
     }
 }
 
