@@ -15,7 +15,6 @@ import com.agentclientprotocol.model.ToolKind
 import com.tamimarafat.ferngeist.core.model.AssistantSegment
 import com.tamimarafat.ferngeist.core.model.ChatMessage
 import com.tamimarafat.ferngeist.core.model.ToolCallDisplay
-import com.tamimarafat.ferngeist.feature.chat.ui.scroll.TurnRunway
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -48,7 +47,6 @@ class TurnFoldFollowTest {
                             awaitingHydration = false,
                             markdownDocuments = emptyMap(),
                             workingTree = emptyList(),
-                            runway = TurnRunway.None,
                             onPromptHeight = {},
                             onThoughtClick = {},
                             onToolCallClick = {},

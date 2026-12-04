@@ -48,10 +48,9 @@ import com.tamimarafat.ferngeist.feature.chat.R
 import com.tamimarafat.ferngeist.feature.chat.ui.ChatEmptyHero
 import com.tamimarafat.ferngeist.feature.chat.ui.localActiveRails
 import com.tamimarafat.ferngeist.feature.chat.ui.scroll.BOTTOM_SPACER_KEY
+import com.tamimarafat.ferngeist.feature.chat.ui.scroll.BottomSpacer
 import com.tamimarafat.ferngeist.feature.chat.ui.scroll.ChatScrollHandle
-import com.tamimarafat.ferngeist.feature.chat.ui.scroll.RunwaySpacer
-import com.tamimarafat.ferngeist.feature.chat.ui.scroll.of
-import com.tamimarafat.ferngeist.feature.chat.ui.scroll.rememberRunway
+import com.tamimarafat.ferngeist.feature.chat.ui.scroll.rememberBottomPadding
 import com.tamimarafat.ferngeist.feature.chat.ui.turnWorkingTree
 
 @Composable
@@ -72,12 +71,11 @@ internal fun ChatMessageList(
     // Leave room for the first turn to clear the bar's fade.
     val contentTop = listTopPadding + 16.dp
     val window = rememberMessageWindow(state, allMessages, scroll)
-    val windowed = window.messages
     val rows = window.rows
     SideEffect { scroll.rows = rows }
     val promptHeights = remember { mutableStateMapOf<String, Int>() }
     val fadePx = with(LocalDensity.current) { pinnedPromptFadeDistance.roundToPx() }
-    val runway = rememberRunway(scroll, windowed, itemKey, listBottomPadding.value)
+    val bottomPx = rememberBottomPadding(scroll, listBottomPadding.value)
     val workingTree = state.git.turnWorkingTree()
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -112,14 +110,13 @@ internal fun ChatMessageList(
                         awaitingHydration = isLast && (state.awaitingHydration || reattaching),
                         markdownDocuments = state.markdownDocuments,
                         workingTree = if (isLast) workingTree else emptyList(),
-                        runway = runway.of(key, scroll.following),
                         onPromptHeight = { promptHeights[key] = it },
                         onThoughtClick = onThoughtClick,
                         onToolCallClick = onToolCallClick,
                         onRetryMessage = onRetryMessage,
                     )
                 }
-                item(key = BOTTOM_SPACER_KEY) { RunwaySpacer(runway) }
+                item(key = BOTTOM_SPACER_KEY) { BottomSpacer(bottomPx) }
             }
         }
         PinnedPromptOverlays(rows, promptHeights, itemKey, scroll, contentTop, fadePx)

@@ -33,13 +33,12 @@ internal fun rememberChatScrollState(
     val listState = handle.listState
     val density = LocalDensity.current
     val restoreKey = restoredScrollSnapshot?.savedAt
-    // Applied before the SideEffect below, so the first onMessages already sees a pending restore.
+    // Applied before the SideEffect below, so the first frame already sees a pending restore.
     DisposableEffect(sessionId, restoreKey) {
         handle.restorePending = restoredScrollSnapshot != null && !handle.restoreConsumed
         onDispose {}
     }
     SideEffect {
-        handle.onMessages(renderedMessages)
         handle.live = activelyStreaming
         handle.relatchPx = with(density) { relatchDistance.toPx() }
     }

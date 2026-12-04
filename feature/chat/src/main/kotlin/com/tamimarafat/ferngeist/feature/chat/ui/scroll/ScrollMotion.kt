@@ -154,42 +154,16 @@ private fun LazyListLayoutInfo.averageItemSpan(): Float {
     return items.sumOf { it.size }.toFloat() / items.size + mainAxisItemSpacing
 }
 
-/**
- * To the end, but no further than the runway prompt reaching the top: a reply already past the
- * viewport stays below it. Until the prompt is in the list the old one still holds the key.
- */
-internal fun glideDistance(
-    listState: LazyListState,
-    promptKey: Any?,
-    awaitingTurn: Boolean,
-): Float {
-    val end = listState.distanceToBottom()
-    val key = promptKey?.takeIf { !awaitingTurn } ?: return end
-    val prompt = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key } ?: return end
-    return minOf(end, prompt.offset.toFloat())
-}
-
-/** One glide step; true when it jumped instead of easing. */
+/** One follow step: a frame-rate independent ease-out toward an end that may still be moving. */
 internal suspend fun LazyListState.glideFrame(
     distance: Float,
     dt: Float,
-    mayJump: Boolean,
-    endIndexHint: Int,
-): Boolean {
-    if (distance <= PIN_EPSILON_PX) return false
+) {
+    if (distance <= PIN_EPSILON_PX) return
     try {
-        // A far end would compose everything in between: land a few viewports short of it, once.
-        // Its distance stays an estimate after landing, so jumping again would never arrive.
-        if (mayJump && distance > this.maxEasePx()) {
-            this.scrollToItem(endIndexHint)
-            this.scrollBy(-this.maxEasePx())
-            return true
-        }
-        // Frame-rate independent ease-out toward a target that may still be moving.
         this.scrollBy(distance * (1f - (1f - GLIDE_PER_FRAME).pow(dt * FRAMES_PER_SECOND)))
     } catch (e: CancellationException) {
         // A drag took the scroll; following has already stopped. Only our own cancellation ends us.
         if (!currentCoroutineContext().isActive) throw e
     }
-    return false
 }

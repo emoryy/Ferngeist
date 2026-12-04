@@ -17,7 +17,7 @@ class TranscriptScrollTest {
         TranscriptRows(resumedSession = true, hasOlder = true, turns = messages.toList().toTurns())
 
     @Test
-    fun `opening a live chat starts at the end without following later reply growth`() {
+    fun `opening a live chat starts at the end, and the reply's growth is left to the follow loop`() {
         val list = LazyListState()
         val scroll = ChatScrollHandle(list)
         val reply = ChatMessage(id = "reply", role = ChatMessage.Role.ASSISTANT, isStreaming = true)

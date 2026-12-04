@@ -15,7 +15,6 @@ private const val INITIAL_WINDOW = 50
 private const val WINDOW_STEP = 50
 
 internal class MessageWindow(
-    val messages: List<ChatMessage>,
     val rows: TranscriptRows,
     val loadOlder: () -> Unit,
 )
@@ -62,7 +61,6 @@ internal fun rememberMessageWindow(
         }
     }
     return MessageWindow(
-        messages = windowed,
         rows = rows,
         loadOlder = {
             olderAnchor =

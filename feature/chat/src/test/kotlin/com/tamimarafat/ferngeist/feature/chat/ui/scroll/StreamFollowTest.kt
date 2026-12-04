@@ -33,9 +33,9 @@ class StreamFollowTest {
     val compose = createComposeRule()
 
     @Test
-    fun `without active follow live growth leaves the anchor still`() {
+    fun `at the end, live growth is followed without a tool rail or a jump`() {
         val fixture = mount(follow = false)
-        assertEquals(List(8) { 0 }, grow(fixture, 200))
+        assertSmooth(grow(fixture, 200), 200)
     }
 
     @Test
@@ -49,18 +49,13 @@ class StreamFollowTest {
     }
 
     @Test
-    fun `last rail ending keeps the viewport where following stopped`() {
+    fun `the end is still followed after the last rail closes`() {
         val fixture = mount()
         grow(fixture, 200)
-        val stoppedIndex = fixture.list.firstVisibleItemIndex
-        val stoppedOffset = fixture.list.firstVisibleItemScrollOffset
-        assertTrue(stoppedOffset > fixture.startOffset)
         compose.runOnIdle { fixture.scroll.activeRails.intValue = 0 }
         compose.mainClock.advanceTimeBy(1500)
         compose.waitForIdle()
-        assertEquals(stoppedIndex, fixture.list.firstVisibleItemIndex)
-        assertEquals(stoppedOffset, fixture.list.firstVisibleItemScrollOffset)
-        assertEquals(List(8) { 0 }, grow(fixture, 200))
+        assertSmooth(grow(fixture, 200), 200)
     }
 
     @Test

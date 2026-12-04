@@ -13,7 +13,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import com.tamimarafat.ferngeist.core.model.ChatMessage
 import com.tamimarafat.ferngeist.feature.chat.ui.localActiveRails
 import com.tamimarafat.ferngeist.feature.chat.ui.transcript.TranscriptRows
 import kotlinx.coroutines.flow.filterNotNull
@@ -21,41 +20,21 @@ import kotlinx.coroutines.flow.first
 import kotlin.math.abs
 
 /**
- * The transcript's scroll model. Streaming text never moves the list: a top-anchored list holds
- * still while content grows, and a reply that runs past the viewport goes on below it, behind the
- * jump button. The list moves only to open a chat at its end, to glide a sent prompt up, to keep
- * the end in view while the keyboard or composer moves (if the reader is at the end), for the jump
- * buttons, and for a live tool rail: while one is open the end is followed, and once the last one
- * closes the list stays where following stopped. A reader's scroll ends that follow.
- * "Following" just means sitting at the end. The jump-to-bottom button
- * also pins the end through the live turn and any remaining follow ease, streaming text included, as does
- * the reader scrolling down to the end mid-turn; scrolling away unpins. See [ScrollPolicy] for the mode rules.
- *
- * The runway: a sent prompt glides to the top of the viewport, and the rest of the viewport below
- * it is reserved, so the reply streams into still space. The reserve is a strut in the turn's own
- * item, see [com.tamimarafat.ferngeist.feature.chat.ui.transcript.TurnItem], resolved in the same
- * measure as the turn's growth. The glide stops with the prompt at the top however far the reply
- * has grown. The space stays as scroll room until the next send.
+ * The transcript's scroll model, see [ScrollPolicy]: a reader at the end follows everything that
+ * arrives, a sent prompt brings the reader to the end, and a reader's scroll away from the end stops
+ * the follow until they return to it or press the jump button. The list also moves to open a chat at
+ * its end, to keep the end in view while the keyboard or composer moves, for the jump buttons, and for
+ * a live tool rail the reader has not scrolled away from.
  */
 internal class ChatScrollHandle(
     val listState: LazyListState,
 ) {
-    /**
-     * Owns the sent prompt's glide, reader release, and mid-turn end pin. A reader's scroll
-     * makes the turn's rails theirs to watch; a jump ease or pending restore owns the list meanwhile.
-     */
+    /** Owns following and reader release; a jump ease or pending restore owns the list meanwhile. */
     private var policy by mutableStateOf(ScrollPolicy())
     val following: Boolean by derivedStateOf { policy.following }
 
-    /** The prompt holding the runway, by message id. */
-    var runwayMessageId by mutableStateOf<String?>(null)
-        private set
-
     /** Open, live tool rails; see [localActiveRails]. */
     val activeRails = mutableIntStateOf(0)
-
-    /** The runway prompt's list key, set from composition; see [rememberRunway]. */
-    internal var runwayPromptKey: Any? = null
 
     private var transcriptRows: TranscriptRows? by mutableStateOf(null)
     internal var rows: TranscriptRows?
@@ -91,9 +70,6 @@ internal class ChatScrollHandle(
      * content grew, so the end never trails a frame behind.
      */
     private val endIndexHint: Int get() = rows?.endIndex ?: 0
-    private var lastUserId: String? = null
-    private var userIdAtSend: String? = null
-    private var awaitingTurn = false
     private var bottomPaddingPx = -1
     private val distanceToEnd: Float get() = listState.distanceToBottom(bottomPaddingPx.takeIf { it >= 0 })
     private val endPending: Boolean get() = distanceToEnd > PIN_EPSILON_PX
@@ -117,15 +93,6 @@ internal class ChatScrollHandle(
             policy.allowsJumpButton && distanceToEnd > relatchPx
         }
 
-    /** Called from composition, ahead of the measure that lays [messages] out. */
-    fun onMessages(messages: List<ChatMessage>) {
-        lastUserId = messages.lastOrNull { it.role == ChatMessage.Role.USER }?.id
-        if (awaitingTurn && lastUserId != userIdAtSend) {
-            awaitingTurn = false
-            runwayMessageId = lastUserId
-        }
-    }
-
     /**
      * Called from composition with the list's bottom padding. The keyboard and the composer move it
      * frame by frame; at the end, each move is pinned in its own measure so the last line stays above
@@ -136,19 +103,7 @@ internal class ChatScrollHandle(
         bottomPaddingPx = px
     }
 
-    /**
-     * The prompt the runway sits under, from the frame it appears: [runwayMessageId] is only set after
-     * that frame, and on a chat's first send it is still null then, so the glide would find nothing to
-     * do and the reserve would land a frame later, below the viewport.
-     */
-    fun runwayPrompt(messages: List<ChatMessage>): ChatMessage? {
-        val latest = messages.lastOrNull { it.role == ChatMessage.Role.USER } ?: return null
-        return latest.takeIf { runwayMessageId != null || (awaitingTurn && it.id != userIdAtSend) }
-    }
-
     fun onSendMessage() {
-        userIdAtSend = lastUserId
-        awaitingTurn = true
         policy = policy.on(ScrollEvent.Sent)
     }
 
@@ -159,7 +114,7 @@ internal class ChatScrollHandle(
 
     suspend fun jumpToBottom() {
         ease { listState.easeScrollToBottom() }
-        policy = policy.on(ScrollEvent.JumpedToBottom(live))
+        policy = policy.on(ScrollEvent.JumpedToBottom)
     }
 
     suspend fun jumpToItem(index: Int) {
@@ -167,41 +122,33 @@ internal class ChatScrollHandle(
         ease { listState.animateScrollToItem(index, 0) }
     }
 
-    /** Runs the glide after each send, and follows live tool rails. */
+    /** Follows the end while the reader is at it and something grows, or while a live tool rail runs. */
     suspend fun follow() {
         while (true) {
             snapshotFlow {
-                policy.glides ||
-                    policy.followsRail(activeRails.intValue) ||
+                policy.followsRail(
+                    activeRails.intValue,
+                ) ||
                     policy.followsEnd(live, endPending)
             }.first { it }
-            if (policy.gliding) glideUp() else followRail()
+            followRail()
         }
     }
 
-    /**
-     * Follows the end while a rail runs or the end is pinned, leaving the viewport in place
-     * once the last rail closes.
-     */
+    /** Eases to the end frame by frame until neither a rail nor the end needs following. */
     private suspend fun followRail() {
         var last = withFrameNanos { it }
         while (true) {
             val now = withFrameNanos { it }
-            if (
-                (!policy.followsRail(activeRails.intValue) && !policy.followsEnd(live, endPending)) ||
-                policy.gliding
-            ) {
-                break
-            }
+            if (!policy.followsRail(activeRails.intValue) && !policy.followsEnd(live, endPending)) break
             val dt = ((now - last) / NANOS_PER_SECOND).coerceAtMost(MAX_FRAME_SECONDS)
             last = now
             // Ease both new rows and ordinary growth: pinning near the end steps by each revealed line.
-            listState.glideFrame(distanceToEnd, dt, mayJump = false, endIndexHint = endIndexHint)
+            listState.glideFrame(distanceToEnd, dt)
         }
-        policy = policy.on(ScrollEvent.FollowEnded(live))
     }
 
-    /** Keeps [following] true at rest near the end, unless a reader's bottom touch pins live growth. */
+    /** Sets [following] from where a scroll comes to rest: at (or near) the end, or away from it. */
     suspend fun relatch() {
         snapshotFlow {
             val ours = policy.owned(live, activeRails.intValue, endPending)
@@ -211,7 +158,6 @@ internal class ChatScrollHandle(
                 distanceToEnd <= relatchPx
             }
         }.filterNotNull().collect {
-            // Only a reader's scroll pins: a sent prompt's runway also ends at the end, and must stay still.
             policy = policy.on(ScrollEvent.Rested(atEnd = it, live = live))
         }
     }
@@ -221,19 +167,6 @@ internal class ChatScrollHandle(
             listState.isScrollInProgress && distanceToEnd <= PIN_EPSILON_PX
         }.collect { atEnd ->
             if (atEnd) policy = policy.on(ScrollEvent.ReachedEnd)
-        }
-    }
-
-    private suspend fun glideUp() {
-        var jumped = false
-        var last = withFrameNanos { it }
-        while (policy.glides) {
-            val now = withFrameNanos { it }
-            val dt = ((now - last) / NANOS_PER_SECOND).coerceAtMost(MAX_FRAME_SECONDS)
-            last = now
-            val distance = glideDistance(listState, runwayPromptKey, awaitingTurn)
-            jumped = listState.glideFrame(distance, dt, mayJump = !jumped, endIndexHint = endIndexHint) || jumped
-            if (!awaitingTurn && distance <= PIN_EPSILON_PX) policy = policy.on(ScrollEvent.GlideArrived)
         }
     }
 
