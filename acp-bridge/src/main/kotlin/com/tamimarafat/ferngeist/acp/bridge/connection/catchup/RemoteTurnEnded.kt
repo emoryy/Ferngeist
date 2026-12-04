@@ -52,16 +52,32 @@ internal fun gatewayTurnDurationMs(meta: JsonElement?): Long? =
         ?.let { it as? JsonPrimitive }
         ?.longOrNull
 
-/** Routes [RemoteTurnEnded] notices, live or replayed, to [onTurnEnded]. Register before [Protocol.start]. */
+/**
+ * `_meta` key an agent sets on its own turn-ended notice for a turn typed in its terminal, which no
+ * prompt of this app started (claude-zellij-acp sends it when the desk ends a turn the phone follows).
+ */
+private const val TURN_ORIGIN_META_KEY = "ferngeist/turnOrigin"
+private const val TERMINAL_ORIGIN = "terminal"
+
+/**
+ * Routes [RemoteTurnEnded] notices, live or replayed, to [onTurnEnded]; `quiet` is true for a turn
+ * typed in the agent's terminal. Register before [Protocol.start].
+ */
 internal fun Protocol.onRemoteTurnEnded(
-    onTurnEnded: suspend (sessionId: String, stopReason: String, durationMs: Long?) -> Unit,
+    onTurnEnded: suspend (sessionId: String, stopReason: String, durationMs: Long?, quiet: Boolean) -> Unit,
 ) {
     for (method in listOf(remoteTurnEndedMethod, remoteTurnResultMethod)) {
         setNotificationHandlerRaw(method, EmptyCoroutineContext) { notification ->
             val params = notification.params as? JsonObject ?: return@setNotificationHandlerRaw
             val sessionId = params["sessionId"]?.jsonPrimitive?.contentOrNull ?: return@setNotificationHandlerRaw
             val stopReason = params["stopReason"]?.jsonPrimitive?.contentOrNull ?: "unknown"
-            onTurnEnded(sessionId, stopReason, params["durationMs"]?.jsonPrimitive?.longOrNull)
+            val origin = (params["_meta"] as? JsonObject)?.get(TURN_ORIGIN_META_KEY)?.jsonPrimitive?.contentOrNull
+            onTurnEnded(
+                sessionId,
+                stopReason,
+                params["durationMs"]?.jsonPrimitive?.longOrNull,
+                origin == TERMINAL_ORIGIN,
+            )
         }
     }
 }

@@ -129,8 +129,9 @@ class AcpConnection(
                         sessionId: String,
                         stopReason: String,
                         durationMs: Long?,
+                        quiet: Boolean,
                     ) {
-                        sessions.endRemoteTurn(sessionId, stopReason, durationMs)
+                        sessions.endRemoteTurn(sessionId, stopReason, durationMs, quiet)
                     }
 
                     override suspend fun onRemoteResumed(

@@ -498,6 +498,11 @@ sealed interface AppSessionEvent {
         /** How long the gateway saw the turn run, when it says; the phone may hear the end late. */
         val durationMs: Long? = null,
         val confirmed: Boolean = true,
+        /**
+         * A turn typed in the agent's terminal, which no prompt of this app started: it ends the
+         * turn, but is no outcome to report (no completion notification).
+         */
+        val quiet: Boolean = false,
     ) : AppSessionEvent
 
     data class Unknown(

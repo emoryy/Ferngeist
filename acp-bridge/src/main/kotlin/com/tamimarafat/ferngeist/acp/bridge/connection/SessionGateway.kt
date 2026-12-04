@@ -697,8 +697,12 @@ internal class SessionGateway(
         sessionId: String,
         stopReason: String,
         durationMs: Long?,
+        quiet: Boolean = false,
     ) {
-        sessionRegistry.getBridge(sessionId)?.emitEvent(AppSessionEvent.TurnComplete(stopReason, durationMs))
+        sessionRegistry
+            .getBridge(
+                sessionId,
+            )?.emitEvent(AppSessionEvent.TurnComplete(stopReason, durationMs, quiet = quiet))
     }
 
     /**

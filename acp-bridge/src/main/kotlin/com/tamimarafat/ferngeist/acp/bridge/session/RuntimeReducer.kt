@@ -58,8 +58,9 @@ internal fun reduce(
             },
         turnOutcome = turnOutcomeAfter(current.turnOutcome, event, current.isStreaming),
         turnSettled = current.turnSettled || event is AppSessionEvent.TurnComplete,
+        // A quiet end settles the turn without becoming an outcome the phone reports.
         turnCompletionSequence =
-            if (event is AppSessionEvent.TurnComplete) eventSeq else current.turnCompletionSequence,
+            if (event is AppSessionEvent.TurnComplete && !event.quiet) eventSeq else current.turnCompletionSequence,
     )
 }
 
