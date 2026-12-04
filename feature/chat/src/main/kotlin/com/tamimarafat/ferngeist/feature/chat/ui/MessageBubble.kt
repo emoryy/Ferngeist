@@ -225,13 +225,13 @@ private fun BubbleContent(
 
 private const val ENTRANCE_FADE_MS = 220
 
-/** Shared with [PinnedPrompt], whose chip must read as the same bubble. */
+/** The theme's 6 dp surface radius, squarer at the corner that points to the sender. Shared with [PinnedPrompt]. */
 internal val userBubbleShape =
     RoundedCornerShape(
-        topStart = 20.dp,
-        topEnd = 20.dp,
-        bottomStart = 20.dp,
-        bottomEnd = 8.dp,
+        topStart = 6.dp,
+        topEnd = 6.dp,
+        bottomStart = 6.dp,
+        bottomEnd = 2.dp,
     )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

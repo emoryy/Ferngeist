@@ -19,14 +19,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -531,7 +529,6 @@ private fun GitHistoryBody(
                 icon = Icons.Rounded.CloudOff,
                 medallionContainer = MaterialTheme.colorScheme.errorContainer,
                 medallionContent = MaterialTheme.colorScheme.onErrorContainer,
-                medallionShape = MaterialShapes.VerySunny.toShape(),
                 ctaLabel = stringResource(R.string.chat_retry),
                 onCta = { onLoadGitLog(false) },
                 modifier = Modifier.padding(vertical = 16.dp),

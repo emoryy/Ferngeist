@@ -18,13 +18,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /** A reading measure shared by transcripts, tool output and rendered files. */
 internal val markdownReadingWidth = 420.dp
-
-/** Epilogue's tall x-height crowds Material's 20sp leading; 22sp gives body text the guide's ~1.5×. */
-private val documentBodyLineHeight = 22.sp
 
 @Immutable
 internal data class MarkdownColors(
@@ -92,7 +88,7 @@ internal object MarkdownTheme {
 internal fun documentMarkdownTypography(): MarkdownTypography {
     val typography = MaterialTheme.typography
     return remember(typography) {
-        val body = typography.bodyMedium.copy(lineHeight = documentBodyLineHeight)
+        val body = typography.bodyMedium
         MarkdownTypography(
             headlineLarge = typography.headlineMediumEmphasized,
             headlineMedium = typography.headlineSmallEmphasized,

@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -32,6 +34,8 @@ import androidx.navigation.compose.rememberNavController
 import com.tamimarafat.ferngeist.acp.bridge.hub.ChatConnectionHub
 import com.tamimarafat.ferngeist.core.common.ui.browser.ProvideInAppBrowser
 import com.tamimarafat.ferngeist.core.common.ui.isWindowCompact
+import com.tamimarafat.ferngeist.core.common.ui.theme.ThemePreferences
+import com.tamimarafat.ferngeist.core.common.ui.theme.isDark
 import com.tamimarafat.ferngeist.feature.chat.markdown.files.ProvideFileMarkdown
 import com.tamimarafat.ferngeist.feature.sessionlist.project.PROJECT_GATEWAY_ARG
 import com.tamimarafat.ferngeist.feature.sessionlist.project.PROJECT_REPO_ARG
@@ -123,10 +127,11 @@ class MainActivity : ComponentActivity() {
                     darkScrim = Color.Transparent.toArgb(),
                 ),
         )
+        val themePreferences = ThemePreferences(this)
         setContent {
             ProvideInAppBrowser {
                 ProvideFileMarkdown {
-                    FerngeistTheme {
+                    SavedTheme(themePreferences) {
                         Surface(
                             modifier = Modifier.fillMaxSize(),
                             color = MaterialTheme.colorScheme.background,
@@ -144,6 +149,27 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
+
+/**
+ * The app theme from the saved choice. Nothing is drawn until it is read (a few ms), so no other
+ * theme flashes first; on a cold start the splash covers the wait. The system bars' icons follow the
+ * app's light or dark, which a fixed mode can set against the system's.
+ */
+@Composable
+private fun ComponentActivity.SavedTheme(
+    preferences: ThemePreferences,
+    content: @Composable () -> Unit,
+) {
+    val theme = preferences.choice.collectAsState(initial = null).value ?: return
+    val dark = theme.mode.isDark()
+    DisposableEffect(dark) {
+        val transparent = Color.Transparent.toArgb()
+        val style = if (dark) SystemBarStyle.dark(transparent) else SystemBarStyle.light(transparent, transparent)
+        enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+        onDispose {}
+    }
+    FerngeistTheme(palette = theme.palette, darkTheme = dark, content = content)
 }
 
 /**

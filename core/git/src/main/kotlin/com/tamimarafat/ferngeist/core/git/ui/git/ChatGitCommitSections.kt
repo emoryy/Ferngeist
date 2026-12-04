@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -29,12 +28,10 @@ import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -60,9 +57,10 @@ import com.tamimarafat.ferngeist.core.common.ui.EdgeFade
 import com.tamimarafat.ferngeist.core.common.ui.ErrorStateCard
 import com.tamimarafat.ferngeist.core.common.ui.copy.CopyGlyph
 import com.tamimarafat.ferngeist.core.common.ui.copy.rememberCopyState
-import com.tamimarafat.ferngeist.core.common.ui.darkGitSemanticColors
 import com.tamimarafat.ferngeist.core.common.ui.handCursor
 import com.tamimarafat.ferngeist.core.common.ui.localGitSemanticColors
+import com.tamimarafat.ferngeist.core.common.ui.theme.FernPalette
+import com.tamimarafat.ferngeist.core.common.ui.theme.fernGitSemanticColors
 import com.tamimarafat.ferngeist.core.git.R
 import com.tamimarafat.ferngeist.core.git.localizeGitError
 import com.tamimarafat.ferngeist.core.git.ui.history.AuthorAvatar
@@ -212,7 +210,7 @@ private fun ShaChip(sha: String) {
         if (copied) stringResource(R.string.chat_git_sha_copied) else stringResource(R.string.chat_git_copy_sha, short)
     GitTooltip(description) {
         Surface(
-            shape = RoundedCornerShape(percent = 50),
+            shape = MaterialTheme.shapes.extraSmall,
             color = MaterialTheme.colorScheme.surfaceContainerHighest,
             modifier =
                 Modifier
@@ -255,7 +253,7 @@ private fun GitCommitRefs(refs: List<ChatGitRef>) {
 @Composable
 private fun GitCommitBody(body: String) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.5f),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -321,7 +319,6 @@ private fun ColumnScope.GitCommitFiles(
                 icon = Icons.Rounded.CloudOff,
                 medallionContainer = MaterialTheme.colorScheme.errorContainer,
                 medallionContent = MaterialTheme.colorScheme.onErrorContainer,
-                medallionShape = MaterialShapes.VerySunny.toShape(),
                 ctaLabel = stringResource(R.string.chat_retry),
                 onCta = onRetry,
                 modifier = Modifier.padding(vertical = 16.dp),
@@ -423,7 +420,11 @@ private fun GitCommitPreview() {
 @Composable
 private fun GitCommitDarkPreview() {
     MaterialTheme(colorScheme = darkColorScheme()) {
-        CompositionLocalProvider(localGitSemanticColors provides darkGitSemanticColors) { GitCommitPreviewFrame() }
+        CompositionLocalProvider(
+            localGitSemanticColors provides fernGitSemanticColors(FernPalette.PRIMER, dark = true),
+        ) {
+            GitCommitPreviewFrame()
+        }
     }
 }
 

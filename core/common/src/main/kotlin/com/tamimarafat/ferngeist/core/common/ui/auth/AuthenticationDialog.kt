@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
@@ -106,6 +105,7 @@ fun AuthenticationDialog(
         },
         dismissButton = {
             OutlinedButton(
+                shape = MaterialTheme.shapes.extraSmall,
                 onClick = onDismiss,
                 modifier = Modifier.handCursor(),
             ) {
@@ -230,7 +230,7 @@ private fun AuthMethodOption(
     onOpenLink: (String) -> Unit,
 ) {
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth(),
     ) {

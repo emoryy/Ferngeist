@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -18,14 +20,12 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.tamimarafat.ferngeist.core.common.ui.auth.AuthenticationDialog
 import com.tamimarafat.ferngeist.core.common.ui.handCursor
 import com.tamimarafat.ferngeist.core.common.ui.isWindowShort
+import com.tamimarafat.ferngeist.core.common.ui.theme.ThemePickerDialog
 import com.tamimarafat.ferngeist.core.model.AgentInstallProgress
 import com.tamimarafat.ferngeist.core.model.auth.AuthenticationEnvVar
 import com.tamimarafat.ferngeist.core.model.auth.AuthenticationMethod
@@ -49,6 +50,7 @@ import com.tamimarafat.ferngeist.core.model.auth.AuthenticationRequest
 import com.tamimarafat.ferngeist.feature.serverlist.PendingAuthentication
 import com.tamimarafat.ferngeist.feature.serverlist.PendingLaunchConsent
 import com.tamimarafat.ferngeist.feature.serverlist.R
+import com.tamimarafat.ferngeist.core.common.R as CommonR
 
 @Composable
 internal fun LaunchRiskConsentDialog(
@@ -115,6 +117,7 @@ internal fun AgentConsentDialog(
         },
         confirmButton = {
             Button(
+                shape = MaterialTheme.shapes.extraSmall,
                 onClick = onConfirm,
                 enabled = acknowledged,
                 modifier = Modifier.handCursor(enabled = acknowledged),
@@ -138,7 +141,7 @@ private fun ConsentMedallion() {
         modifier =
             Modifier
                 .size(56.dp)
-                .clip(MaterialShapes.SoftBurst.toShape())
+                .clip(MaterialTheme.shapes.small)
                 .background(MaterialTheme.colorScheme.tertiaryContainer),
         contentAlignment = Alignment.Center,
     ) {
@@ -161,31 +164,34 @@ internal fun ServerListTopBar(
         TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         )
+    // Until the sidebar's settings exist (redesign step 4), the theme is picked from here.
+    var showThemePicker by rememberSaveable { mutableStateOf(false) }
+    if (showThemePicker) ThemePickerDialog(onDismiss = { showThemePicker = false })
+    val actions: @Composable RowScope.() -> Unit = {
+        IconButton(onClick = { showThemePicker = true }, modifier = Modifier.handCursor()) {
+            Icon(
+                imageVector = Icons.Rounded.Palette,
+                contentDescription = stringResource(CommonR.string.common_theme),
+            )
+        }
+        IconButton(onClick = onAboutClick, modifier = Modifier.handCursor()) {
+            Icon(
+                imageVector = Icons.Rounded.Info,
+                contentDescription = stringResource(R.string.about),
+            )
+        }
+    }
     // Short windows never earn the taller header back: vertical space is the constraint.
     if (collapsed || isWindowShort()) {
         TopAppBar(
             title = { Text(text = stringResource(R.string.serverlist_title)) },
-            actions = {
-                IconButton(onClick = onAboutClick, modifier = Modifier.handCursor()) {
-                    Icon(
-                        imageVector = Icons.Rounded.Info,
-                        contentDescription = stringResource(R.string.about),
-                    )
-                }
-            },
+            actions = actions,
             colors = colors,
         )
     } else {
         MediumFlexibleTopAppBar(
             title = { Text(text = stringResource(R.string.serverlist_title)) },
-            actions = {
-                IconButton(onClick = onAboutClick, modifier = Modifier.handCursor()) {
-                    Icon(
-                        imageVector = Icons.Rounded.Info,
-                        contentDescription = stringResource(R.string.about),
-                    )
-                }
-            },
+            actions = actions,
             colors = colors,
         )
     }

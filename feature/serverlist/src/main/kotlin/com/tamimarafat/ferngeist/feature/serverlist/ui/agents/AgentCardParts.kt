@@ -3,6 +3,7 @@ package com.tamimarafat.ferngeist.feature.serverlist.ui.agents
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -180,6 +181,8 @@ internal fun ServerCardActionsMenu(
         onDismissRequest = onDismiss,
     ) {
         DropdownMenuGroup(
+            shadowElevation = 0.dp,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             shapes = MenuDefaults.groupShape(0, 1),
             interactionSource = interactionSource,
         ) {

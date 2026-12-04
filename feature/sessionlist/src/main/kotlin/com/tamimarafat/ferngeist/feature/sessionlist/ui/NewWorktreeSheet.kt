@@ -191,6 +191,7 @@ internal fun NewWorktreeSheet(
                     Text(stringResource(R.string.sessionlist_cwd_cancel))
                 }
                 Button(
+                    shape = MaterialTheme.shapes.extraSmall,
                     onClick = { onCreate(repo, base.trim().ifBlank { null }, branch.trim().ifBlank { null }) },
                     enabled = !creating && repo.isNotBlank(),
                     modifier = Modifier.handCursor(),

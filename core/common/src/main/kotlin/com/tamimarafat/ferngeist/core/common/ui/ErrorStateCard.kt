@@ -15,17 +15,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -66,8 +63,6 @@ private const val BODY_MAX_WIDTH_FRACTION = 0.85f
  *   primaryContainer, surfaceContainerHigh).
  * @param medallionContent Medallion icon tint (e.g. onErrorContainer,
  *   onPrimaryContainer, onSurfaceVariant).
- * @param medallionShape Expressive shape for the medallion (e.g.
- *   MaterialShapes.VerySunny.toShape() for errors, Cookie9Sided for empty).
  * @param ctaLabel CTA label.
  * @param onCta CTA click.
  * @param ctaIsHero When true the CTA is a filled [Button] (empty-state hero);
@@ -82,7 +77,6 @@ fun ErrorStateCard(
     icon: ImageVector,
     medallionContainer: Color,
     medallionContent: Color,
-    medallionShape: Shape,
     ctaLabel: String,
     onCta: () -> Unit,
     modifier: Modifier = Modifier,
@@ -99,7 +93,6 @@ fun ErrorStateCard(
             icon = icon,
             medallionContainer = medallionContainer,
             medallionContent = medallionContent,
-            medallionShape = medallionShape,
             scale = medallionScale,
         )
 
@@ -145,7 +138,6 @@ private fun ErrorStateMedallion(
     icon: ImageVector,
     medallionContainer: Color,
     medallionContent: Color,
-    medallionShape: Shape,
     scale: Float,
 ) {
     Box(
@@ -153,7 +145,7 @@ private fun ErrorStateMedallion(
             Modifier
                 .scale(scale)
                 .size(84.dp)
-                .clip(medallionShape)
+                .clip(MaterialTheme.shapes.medium)
                 .background(medallionContainer),
         contentAlignment = Alignment.Center,
     ) {
@@ -194,13 +186,13 @@ private fun ErrorStateContent(
         Spacer(modifier = Modifier.height(4.dp))
         if (ctaIsHero) {
             Button(
+                shape = MaterialTheme.shapes.extraSmall,
                 onClick = onCta,
-                shapes = ButtonDefaults.shapes(),
             ) {
                 Text(ctaLabel)
             }
         } else {
-            FilledTonalButton(onClick = onCta) {
+            FilledTonalButton(shape = MaterialTheme.shapes.extraSmall, onClick = onCta) {
                 Text(ctaLabel)
             }
         }
@@ -218,7 +210,6 @@ private fun ErrorStateCardErrorPreview() {
             icon = Icons.Rounded.CloudOff,
             medallionContainer = MaterialTheme.colorScheme.errorContainer,
             medallionContent = MaterialTheme.colorScheme.onErrorContainer,
-            medallionShape = MaterialShapes.VerySunny.toShape(),
             ctaLabel = "Retry",
             onCta = {},
         )
@@ -236,7 +227,6 @@ private fun ErrorStateCardEmptyPreview() {
             icon = Icons.Rounded.Forum,
             medallionContainer = MaterialTheme.colorScheme.primaryContainer,
             medallionContent = MaterialTheme.colorScheme.onPrimaryContainer,
-            medallionShape = MaterialShapes.Cookie9Sided.toShape(),
             ctaLabel = "New session",
             onCta = {},
             ctaIsHero = true,
@@ -255,7 +245,6 @@ private fun ErrorStateCardEmptyDarkPreview() {
             icon = Icons.Rounded.Forum,
             medallionContainer = MaterialTheme.colorScheme.primaryContainer,
             medallionContent = MaterialTheme.colorScheme.onPrimaryContainer,
-            medallionShape = MaterialShapes.Cookie9Sided.toShape(),
             ctaLabel = "New session",
             onCta = {},
             ctaIsHero = true,

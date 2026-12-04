@@ -4,7 +4,9 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextGeometricTransform
@@ -137,7 +139,7 @@ val resumeTitleEditorialStyles: List<TextStyle> =
         )
     }
 
-/** The brand face at a custom width, because Epilogue has no width axis. */
+/** Anybody, the bundled brand face, at a custom width: the home cards' titles. */
 private fun editorialStyle(
     size: TextUnit,
     lineHeight: TextUnit,
@@ -147,7 +149,16 @@ private fun editorialStyle(
     TextStyle(
         fontFamily =
             FontFamily(
-                variableFont(R.font.anybody_wdth_wght, weight, width = width),
+                Font(
+                    resId = R.font.anybody_wdth_wght,
+                    weight = weight,
+                    // Compose matches on the weight above. The font file needs the axes to draw it.
+                    variationSettings =
+                        FontVariation.Settings(
+                            FontVariation.weight(weight.weight),
+                            FontVariation.width(width),
+                        ),
+                ),
             ),
         fontWeight = weight,
         fontSize = size,

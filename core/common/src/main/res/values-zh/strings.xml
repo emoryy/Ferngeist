@@ -77,4 +77,9 @@
     <string name="common_auth_cmd">命令：%1$s</string>
     <string name="common_auth_env_instructions">在启动代理前设置这些环境变量，然后重新连接以重试身份验证。</string>
     <string name="common_auth_optional_suffix">（可选）</string>
+    <string name="common_theme">主题</string>
+    <string name="common_theme_mode_system">跟随系统</string>
+    <string name="common_theme_mode_light">浅色</string>
+    <string name="common_theme_mode_dark">深色</string>
+    <string name="common_done">完成</string>
 </resources>

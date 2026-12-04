@@ -128,7 +128,11 @@ fun CwdDialog(
                 TextButton(onClick = { animateAnd(onDismiss) }, modifier = Modifier.handCursor()) {
                     Text(stringResource(R.string.sessionlist_cwd_cancel))
                 }
-                Button(onClick = { animateAnd(onSave) }, modifier = Modifier.handCursor()) {
+                Button(
+                    shape = MaterialTheme.shapes.extraSmall,
+                    onClick = { animateAnd(onSave) },
+                    modifier = Modifier.handCursor(),
+                ) {
                     Text(stringResource(R.string.sessionlist_cwd_save))
                 }
             }

@@ -1,6 +1,5 @@
 package com.tamimarafat.ferngeist.feature.serverlist.ui
 
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
@@ -11,7 +10,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.tamimarafat.ferngeist.core.common.ui.handCursor
 import com.tamimarafat.ferngeist.feature.serverlist.CustomAgentDelete
 import com.tamimarafat.ferngeist.feature.serverlist.R
@@ -73,6 +71,6 @@ private fun CustomAgentDeleteDialog(
                 Text(stringResource(R.string.serverlist_cancel))
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = MaterialTheme.shapes.medium,
     )
 }

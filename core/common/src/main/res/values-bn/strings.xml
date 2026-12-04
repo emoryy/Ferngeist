@@ -72,4 +72,9 @@
     <string name="common_auth_cmd">কমান্ড: %1$s</string>
     <string name="common_auth_env_instructions">এজেন্ট চালু করার আগে এই পরিবেশ চলকগুলো সেট করুন, তারপর প্রমাণীকরণ পুনরায় চেষ্টা করতে আবার সংযোগ করুন।</string>
     <string name="common_auth_optional_suffix"> (ঐচ্ছিক)</string>
+    <string name="common_theme">থিম</string>
+    <string name="common_theme_mode_system">সিস্টেম</string>
+    <string name="common_theme_mode_light">হালকা</string>
+    <string name="common_theme_mode_dark">গাঢ়</string>
+    <string name="common_done">সম্পন্ন</string>
 </resources>

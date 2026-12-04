@@ -21,8 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.tamimarafat.ferngeist.core.common.ui.darkGitSemanticColors
 import com.tamimarafat.ferngeist.core.common.ui.localGitSemanticColors
+import com.tamimarafat.ferngeist.core.common.ui.theme.FernPalette
+import com.tamimarafat.ferngeist.core.common.ui.theme.fernGitSemanticColors
 import com.tamimarafat.ferngeist.core.git.R
 import com.tamimarafat.ferngeist.core.git.ui.git.GitHistoryList
 import com.tamimarafat.ferngeist.core.git.ui.git.GitHistorySkeleton
@@ -159,7 +160,7 @@ fun GitHistoryBranchyPreview() {
 fun GitHistoryBranchyDarkPreview() {
     MaterialTheme(colorScheme = darkColorScheme()) {
         CompositionLocalProvider(
-            localGitSemanticColors provides darkGitSemanticColors,
+            localGitSemanticColors provides fernGitSemanticColors(FernPalette.PRIMER, dark = true),
         ) {
             GitHistoryPreviewFrame(previewBranchyHistory)
         }

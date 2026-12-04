@@ -18,11 +18,9 @@ import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -223,7 +221,6 @@ fun GitDiffDetailBody(
                 icon = Icons.Rounded.CloudOff,
                 medallionContainer = MaterialTheme.colorScheme.errorContainer,
                 medallionContent = MaterialTheme.colorScheme.onErrorContainer,
-                medallionShape = MaterialShapes.VerySunny.toShape(),
                 ctaLabel = stringResource(R.string.chat_retry),
                 onCta = onRetry,
                 modifier = Modifier.padding(vertical = 16.dp),

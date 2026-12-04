@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import com.tamimarafat.ferngeist.core.common.ui.handCursor
 import com.tamimarafat.ferngeist.core.common.ui.input.DragSelectMenuState
 import com.tamimarafat.ferngeist.core.common.ui.input.dragSelectMenuAnchor
@@ -176,6 +178,8 @@ internal fun ModeMenuContent(
     onSetConfigOption: (String, String) -> Unit,
 ) {
     DropdownMenuGroup(
+        shadowElevation = 0.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         shapes = MenuDefaults.groupShape(0, 1),
         interactionSource = interactionSource,
     ) {
@@ -319,6 +323,8 @@ internal fun ToolbarOptionsMenuContent(
     onShowConfigOptionPicker: (String) -> Unit,
 ) {
     DropdownMenuGroup(
+        shadowElevation = 0.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         shapes = MenuDefaults.groupShape(0, 1),
         interactionSource = interactionSource,
     ) {

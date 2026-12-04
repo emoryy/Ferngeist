@@ -11,11 +11,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.material3.Button
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -46,8 +45,8 @@ fun BatteryOptimizationDialog(
         }
 
     Dialog(onDismissRequest = onDismiss) {
-        ElevatedCard(
-            shape = RoundedCornerShape(28.dp),
+        Card(
+            shape = MaterialTheme.shapes.medium,
         ) {
             Column(
                 modifier =
@@ -89,6 +88,7 @@ fun BatteryOptimizationDialog(
                         Text(stringResource(R.string.battery_opt_not_now))
                     }
                     Button(
+                        shape = MaterialTheme.shapes.extraSmall,
                         onClick = {
                             val intent = BatteryOptimizationHelper.createSettingsIntent(context)
                             launcher.launch(intent)

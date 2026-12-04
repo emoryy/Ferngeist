@@ -22,10 +22,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -227,7 +225,7 @@ private fun LoadingSun(modifier: Modifier = Modifier) {
                 Modifier
                     .size(loadingSunSize)
                     .rotate(rotation)
-                    .clip(MaterialShapes.VerySunny.toShape())
+                    .clip(MaterialTheme.shapes.small)
                     .background(MaterialTheme.colorScheme.secondary),
         )
     }

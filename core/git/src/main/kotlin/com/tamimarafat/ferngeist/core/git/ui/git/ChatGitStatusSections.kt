@@ -28,7 +28,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
@@ -37,7 +36,6 @@ import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -181,7 +179,6 @@ fun ColumnScope.GitCompareChangesBody(
                 icon = Icons.Rounded.CloudOff,
                 medallionContainer = MaterialTheme.colorScheme.errorContainer,
                 medallionContent = MaterialTheme.colorScheme.onErrorContainer,
-                medallionShape = MaterialShapes.VerySunny.toShape(),
                 ctaLabel = stringResource(R.string.chat_retry),
                 onCta = onRetry,
                 modifier = Modifier.padding(vertical = 16.dp),
@@ -226,7 +223,7 @@ private fun GitStatusBranchMeta(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Surface(
-            shape = RoundedCornerShape(percent = 50),
+            shape = MaterialTheme.shapes.extraSmall,
             color = MaterialTheme.colorScheme.secondaryContainer,
         ) {
             Text(
@@ -282,7 +279,7 @@ private fun GitCompareChip(
     val description = stringResource(R.string.chat_git_compare_chip_desc, name)
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(percent = 50),
+        shape = MaterialTheme.shapes.extraSmall,
         color = MaterialTheme.colorScheme.tertiaryContainer,
         modifier =
             Modifier.handCursor().semantics {
@@ -342,7 +339,7 @@ fun GitStatusSummaryCard(
 ) {
     // Summary card: aggregate line totals + diff-blocks proportion
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.5f),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -434,7 +431,7 @@ fun ChangedFileRow(
     onClick: () -> Unit,
 ) {
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Row(
@@ -539,7 +536,7 @@ fun GitFileListSkeleton(rows: Int = 4) {
     SkeletonPulse(modifier = Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.5f),
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -556,7 +553,7 @@ fun GitFileListSkeleton(rows: Int = 4) {
             }
             Spacer(Modifier.height(6.dp))
             repeat(rows) { index ->
-                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,

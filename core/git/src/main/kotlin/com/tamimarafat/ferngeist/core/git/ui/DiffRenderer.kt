@@ -460,7 +460,7 @@ fun GitStatusIndicatorButton(
     ) {
         FilledTonalButton(
             onClick = onClick,
-            shape = RoundedCornerShape(percent = 50),
+            shape = MaterialTheme.shapes.extraSmall,
             colors =
                 ButtonDefaults.filledTonalButtonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,

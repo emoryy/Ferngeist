@@ -2,6 +2,7 @@ package com.tamimarafat.ferngeist.feature.chat.artifact.ui
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,13 +28,11 @@ import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -258,7 +257,11 @@ private fun DownloadMenu(
     onDownload: () -> Unit,
 ) {
     DropdownMenuPopup(expanded = expanded, onDismissRequest = onDismiss) {
-        DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+        DropdownMenuGroup(
+            shadowElevation = 0.dp,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            shapes = MenuDefaults.groupShape(0, 1),
+        ) {
             DropdownMenuItem(
                 text = { Text(label) },
                 shape = MenuDefaults.itemShape(0, 1).shape,
@@ -440,7 +443,7 @@ private fun FileBadge(
                 modifier =
                     Modifier
                         .size(44.dp)
-                        .clip(MaterialShapes.Cookie4Sided.toShape())
+                        .clip(MaterialTheme.shapes.small)
                         .background(if (failed) colors.error else cookie),
             ) {
                 when {

@@ -142,6 +142,7 @@ private fun GatewayCheckButton(
     onCheckStatus: () -> Unit,
 ) {
     OutlinedButton(
+        shape = MaterialTheme.shapes.extraSmall,
         onClick = onCheckStatus,
         enabled = !isCheckingStatus,
         modifier = Modifier.handCursor(enabled = !isCheckingStatus),

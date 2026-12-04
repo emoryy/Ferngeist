@@ -20,6 +20,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -52,7 +53,11 @@ internal fun EditGatewayScreen(
             androidx.compose.material3.TopAppBar(
                 title = { Text(stringResource(R.string.serverlist_add_gateway_edit_title)) },
                 navigationIcon = {
-                    FilledTonalIconButton(onClick = onNavigateBack, modifier = Modifier.handCursor()) {
+                    FilledTonalIconButton(
+                        shape = MaterialTheme.shapes.extraSmall,
+                        onClick = onNavigateBack,
+                        modifier = Modifier.handCursor(),
+                    ) {
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = stringResource(R.string.serverlist_back_desc),
@@ -136,6 +141,7 @@ private fun EditGatewayDetailsSection(
         )
         Spacer(modifier = Modifier.height(12.dp))
         Button(
+            shape = MaterialTheme.shapes.extraSmall,
             onClick = onCheckStatus,
             enabled = !uiState.isCheckingStatus,
             modifier = Modifier.handCursor(enabled = !uiState.isCheckingStatus),
@@ -152,6 +158,7 @@ private fun EditGatewayDetailsSection(
         }
         Spacer(modifier = Modifier.height(16.dp))
         Button(
+            shape = MaterialTheme.shapes.extraSmall,
             onClick = onSave,
             enabled = !uiState.isSaving,
             modifier = Modifier.handCursor(enabled = !uiState.isSaving),

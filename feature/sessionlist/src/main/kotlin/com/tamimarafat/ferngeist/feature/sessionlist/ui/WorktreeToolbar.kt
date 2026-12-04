@@ -324,7 +324,7 @@ private fun SheetWorktreeAndStart(
     }
     if (onStartChat != null) {
         Spacer(Modifier.height(16.dp))
-        Button(onClick = { thenClose(onStartChat) }) {
+        Button(shape = MaterialTheme.shapes.extraSmall, onClick = { thenClose(onStartChat) }) {
             Text(stringResource(R.string.sessionlist_empty_action))
         }
     }

@@ -394,7 +394,11 @@ private fun ProjectTopBar(
             },
         navigationIcon = {
             if (showBackButton) {
-                FilledTonalIconButton(onClick = onNavigateBack, modifier = Modifier.handCursor()) {
+                FilledTonalIconButton(
+                    shape = MaterialTheme.shapes.extraSmall,
+                    onClick = onNavigateBack,
+                    modifier = Modifier.handCursor(),
+                ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(R.string.sessionlist_back_desc),

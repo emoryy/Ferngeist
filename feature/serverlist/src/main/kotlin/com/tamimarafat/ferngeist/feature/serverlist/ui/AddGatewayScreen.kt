@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -408,7 +407,11 @@ private fun AddGatewayTopBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            FilledTonalIconButton(onClick = onBack, modifier = Modifier.handCursor()) {
+            FilledTonalIconButton(
+                shape = MaterialTheme.shapes.extraSmall,
+                onClick = onBack,
+                modifier = Modifier.handCursor(),
+            ) {
                 Icon(
                     Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(R.string.serverlist_back_desc),
@@ -455,7 +458,7 @@ private fun PairingStepProgress(
                     Modifier
                         .weight(1f)
                         .height(6.dp)
-                        .background(color = color, shape = RoundedCornerShape(999.dp)),
+                        .background(color = color, shape = MaterialTheme.shapes.extraSmall),
             )
         }
     }
@@ -503,7 +506,7 @@ private fun ColumnScope.AddGatewayStepCard(
             CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
             ),
-        shape = RoundedCornerShape(28.dp),
+        shape = MaterialTheme.shapes.medium,
     ) {
         Column(
             modifier =
@@ -539,7 +542,7 @@ private fun ColumnScope.AddGatewayStepCard(
 @Composable
 private fun StepHeader(step: GatewayPairingStep) {
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.primaryContainer,
         modifier = Modifier.size(56.dp),
     ) {
@@ -643,9 +646,21 @@ private fun AddGatewayBottomBar(
     }
     val modifier = Modifier.fillMaxWidth().height(56.dp).handCursor(enabled = !isSaving)
     if (isSkip) {
-        OutlinedButton(onClick = onNext, enabled = !isSaving, modifier = modifier, content = content)
+        OutlinedButton(
+            shape = MaterialTheme.shapes.extraSmall,
+            onClick = onNext,
+            enabled = !isSaving,
+            modifier = modifier,
+            content = content,
+        )
     } else {
-        Button(onClick = onNext, enabled = !isSaving, modifier = modifier, content = content)
+        Button(
+            shape = MaterialTheme.shapes.extraSmall,
+            onClick = onNext,
+            enabled = !isSaving,
+            modifier = modifier,
+            content = content,
+        )
     }
 }
 
@@ -679,6 +694,7 @@ private fun PairingCodeDialog(
         confirmButton = {
             val canConfirm = code.isNotBlank() && !isLoading
             Button(
+                shape = MaterialTheme.shapes.extraSmall,
                 onClick = onConfirm,
                 enabled = canConfirm,
                 modifier = Modifier.handCursor(enabled = canConfirm),

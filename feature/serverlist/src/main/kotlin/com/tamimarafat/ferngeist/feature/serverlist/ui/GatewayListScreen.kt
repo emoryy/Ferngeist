@@ -1,5 +1,6 @@
 package com.tamimarafat.ferngeist.feature.serverlist.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.filled.Add
@@ -68,7 +68,11 @@ fun GatewayListScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.serverlist_gateway_list_title)) },
                 navigationIcon = {
-                    FilledTonalIconButton(onClick = onNavigateBack, modifier = Modifier.handCursor()) {
+                    FilledTonalIconButton(
+                        shape = MaterialTheme.shapes.extraSmall,
+                        onClick = onNavigateBack,
+                        modifier = Modifier.handCursor(),
+                    ) {
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = stringResource(R.string.serverlist_back_desc),
@@ -118,11 +122,11 @@ private fun GatewayCard(
 
     Box(modifier = Modifier.fillMaxWidth()) {
         Card(
-            shape = RoundedCornerShape(20.dp),
+            shape = MaterialTheme.shapes.medium,
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(MaterialTheme.shapes.medium)
                     .handCursor()
                     .onSecondaryClick { showActionsMenu = true }
                     .combinedClickable(
@@ -181,6 +185,8 @@ private fun GatewayActionsMenu(
         onDismissRequest = onDismiss,
     ) {
         DropdownMenuGroup(
+            shadowElevation = 0.dp,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             shapes = MenuDefaults.groupShape(0, 1),
             interactionSource = interactionSource,
         ) {

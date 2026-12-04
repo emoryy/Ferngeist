@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -271,7 +270,7 @@ private fun Modifier.mastheadFade(): Modifier {
 private fun TopBarBackButton(onNavigateBack: () -> Unit) {
     FilledTonalIconButton(
         onClick = onNavigateBack,
-        shape = RoundedCornerShape(percent = 50),
+        shape = MaterialTheme.shapes.extraSmall,
         modifier = Modifier.size(40.dp).handCursor(),
     ) {
         Icon(
@@ -567,14 +566,14 @@ private fun CollapsedTitleSurface(
     tooltipState: TooltipState,
 ) {
     Surface(
-        shape = RoundedCornerShape(percent = 50),
+        shape = MaterialTheme.shapes.extraSmall,
         tonalElevation = 0.dp,
         color = MaterialTheme.colorScheme.secondaryContainer,
         modifier =
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 40.dp)
-                .clip(RoundedCornerShape(percent = 50))
+                .clip(MaterialTheme.shapes.extraSmall)
                 .combinedClickable(
                     onClick = {
                         tooltipState.dismiss()

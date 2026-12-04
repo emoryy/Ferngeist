@@ -44,7 +44,6 @@ import androidx.compose.material.icons.rounded.SmartToy
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -145,7 +144,7 @@ private fun <T> switcherShiftSpring() =
 /** Count box: landscape rounded rectangle one digit sits in; wider counts grow it. */
 private val switcherCountBoxMinWidth = 24.dp
 private val switcherCountBoxMinHeight = 20.dp
-private val switcherCountBoxCorner = 5.dp
+private val switcherCountBoxCorner = 4.dp
 private const val SWITCHER_FIRST_HOP_DP = -12f
 private const val SWITCHER_SECOND_HOP_DP = -7f
 private const val SWITCHER_HOP_PHASE_MS = 120
@@ -160,7 +159,7 @@ private const val SWITCHER_HINT_TIMEOUT_MS = 7_000L
 private const val SWITCHER_HINT_EXIT_MS = 200L
 
 /** Coach-mark bubble: chunkier than a PlainTooltip — bigger corners, roomier padding. */
-private val switcherHintCorner = 12.dp
+private val switcherHintCorner = 6.dp
 
 /** Coach-mark arrow: a wide downward triangle pointing at the button's center. */
 private val switcherHintArrowWidth = 16.dp
@@ -346,7 +345,7 @@ internal fun SessionSwitcherBubble(
                 color = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 // Matches the floating toolbar beside it.
-                shadowElevation = FloatingToolbarDefaults.ContainerExpandedElevation,
+                shadowElevation = 0.dp,
                 modifier =
                     Modifier
                         .padding(end = switcherBubbleGap)

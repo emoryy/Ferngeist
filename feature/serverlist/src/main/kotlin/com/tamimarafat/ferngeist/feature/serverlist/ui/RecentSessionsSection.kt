@@ -4,14 +4,12 @@ import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.FolderOpen
@@ -34,10 +31,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -103,14 +98,6 @@ internal fun ContinueSessionCard(
     modifier: Modifier = Modifier,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    // The hero changes shape when pressed: corners spring in toward a squarer shape.
-    val corner by animateDpAsState(
-        targetValue = if (pressed) 12.dp else 28.dp,
-        // Spatial motion: overshoot on press, clean settle on release.
-        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-        label = "continueCorner",
-    )
 
     // Accent pops in with a bouncy spring on first composition, from a visible size: a
     // badge growing out of nothing reads as an elevation change, not an arrival.
@@ -129,7 +116,7 @@ internal fun ContinueSessionCard(
             derivedStateOf { activityRotation.value + (1f - pop.value) / (1f - BADGE_ENTRY_SCALE) * BADGE_ENTRY_TURN }
         }
 
-    val shape = RoundedCornerShape(corner)
+    val shape = MaterialTheme.shapes.medium
     val containerColor =
         MaterialTheme.colorScheme.turnStatusContainerColor(
             status.status,
@@ -393,7 +380,7 @@ private fun RotatingCloverBadge(
                         rotationZ = rotation.value
                         scaleX = pop
                         scaleY = pop
-                    }.clip(MaterialShapes.Clover4Leaf.toShape())
+                    }.clip(MaterialTheme.shapes.small)
                     .background(LocalContentColor.current),
         )
         // The agent's logo riding the clover: the clover is the hero's animated stamp, so the

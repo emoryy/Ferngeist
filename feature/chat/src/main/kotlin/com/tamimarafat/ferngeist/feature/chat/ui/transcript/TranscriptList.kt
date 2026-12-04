@@ -145,6 +145,7 @@ private fun LazyListScope.leadingItems(
     if (rows.hasOlder) {
         item(key = "__load_older") {
             OutlinedButton(
+                shape = MaterialTheme.shapes.extraSmall,
                 onClick = loadOlder,
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
             ) {

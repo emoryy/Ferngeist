@@ -1,5 +1,6 @@
 package com.tamimarafat.ferngeist.feature.serverlist.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.filled.Add
@@ -35,7 +35,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Scaffold
@@ -43,7 +42,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -116,7 +114,11 @@ fun GatewayAgentsScreen(
             TopAppBar(
                 title = { Text(uiState.gateway?.name ?: stringResource(R.string.serverlist_gateway_agents_title)) },
                 navigationIcon = {
-                    FilledTonalIconButton(onClick = onNavigateBack, modifier = Modifier.handCursor()) {
+                    FilledTonalIconButton(
+                        shape = MaterialTheme.shapes.extraSmall,
+                        onClick = onNavigateBack,
+                        modifier = Modifier.handCursor(),
+                    ) {
                         Icon(
                             Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = stringResource(R.string.serverlist_back_desc),
@@ -192,7 +194,6 @@ private fun ErrorContent(
             icon = Icons.Rounded.CloudOff,
             medallionContainer = MaterialTheme.colorScheme.errorContainer,
             medallionContent = MaterialTheme.colorScheme.onErrorContainer,
-            medallionShape = MaterialShapes.VerySunny.toShape(),
             ctaLabel = stringResource(R.string.serverlist_gateway_agents_retry),
             onCta = onRetry,
         )
@@ -273,7 +274,7 @@ private fun AgentCard(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(24.dp))
+                    .clip(MaterialTheme.shapes.medium)
                     .then(
                         when {
                             // Custom agents are deletable at any time, so they carry the long press;
@@ -299,7 +300,7 @@ private fun AgentCard(
                                 Modifier
                         },
                     ),
-            shape = RoundedCornerShape(24.dp),
+            shape = MaterialTheme.shapes.medium,
             colors =
                 CardDefaults.cardColors(
                     containerColor =
@@ -343,6 +344,8 @@ private fun CustomAgentActionsMenu(
         onDismissRequest = onDismiss,
     ) {
         DropdownMenuGroup(
+            shadowElevation = 0.dp,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             shapes = MenuDefaults.groupShape(0, 1),
             interactionSource = interactionSource,
         ) {
@@ -489,7 +492,7 @@ private fun CompactAgentChip(
                 maxLines = 1,
             )
         },
-        shape = RoundedCornerShape(8.dp),
+        shape = MaterialTheme.shapes.medium,
     )
 }
 
@@ -507,7 +510,6 @@ private fun GatewayAgentsErrorPreview() {
             icon = Icons.Rounded.CloudOff,
             medallionContainer = MaterialTheme.colorScheme.errorContainer,
             medallionContent = MaterialTheme.colorScheme.onErrorContainer,
-            medallionShape = MaterialShapes.VerySunny.toShape(),
             ctaLabel = stringResource(R.string.serverlist_gateway_agents_retry),
             onCta = {},
         )

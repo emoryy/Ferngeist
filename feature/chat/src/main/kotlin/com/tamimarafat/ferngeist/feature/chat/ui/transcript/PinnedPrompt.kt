@@ -2,14 +2,15 @@ package com.tamimarafat.ferngeist.feature.chat.ui.transcript
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -168,11 +169,13 @@ internal fun PinnedPrompt(
         contentAlignment = Alignment.CenterEnd,
     ) {
         // The prompt's own bubble, cut to two lines.
-        ElevatedCard(
+        // It floats over the transcript: a border, not a shadow, sets it apart.
+        Card(
             onClick = onClick,
             shape = userBubbleShape,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             colors =
-                CardDefaults.elevatedCardColors(
+                CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 ),

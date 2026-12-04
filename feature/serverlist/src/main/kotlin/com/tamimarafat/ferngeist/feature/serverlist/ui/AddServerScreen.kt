@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -189,7 +188,11 @@ private fun AddServerTopAppBar(
             )
         },
         navigationIcon = {
-            FilledTonalIconButton(onClick = onNavigateBack, modifier = Modifier.handCursor()) {
+            FilledTonalIconButton(
+                shape = MaterialTheme.shapes.extraSmall,
+                onClick = onNavigateBack,
+                modifier = Modifier.handCursor(),
+            ) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = stringResource(R.string.serverlist_back_desc),
@@ -223,7 +226,7 @@ private fun ServerDetailsSection(
             placeholder = { Text(stringResource(R.string.serverlist_add_server_name_placeholder)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            shape = RoundedCornerShape(14.dp),
+            shape = MaterialTheme.shapes.medium,
             colors = sectionTextFieldColors(),
         )
 
@@ -239,7 +242,7 @@ private fun ServerDetailsSection(
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-            shape = RoundedCornerShape(14.dp),
+            shape = MaterialTheme.shapes.medium,
             colors = sectionTextFieldColors(),
         )
 
@@ -272,7 +275,7 @@ private fun ProtocolSection(
     if (scheme == "ws") {
         Spacer(modifier = Modifier.height(10.dp))
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = MaterialTheme.shapes.medium,
             color = MaterialTheme.colorScheme.secondaryContainer,
             modifier = Modifier.fillMaxWidth(),
         ) {
@@ -290,7 +293,7 @@ private fun ProtocolSection(
 @Composable
 private fun StdioHintCard() {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.secondaryContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -307,7 +310,7 @@ private fun StdioHintCard() {
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -348,7 +351,7 @@ private fun ServerAuthSection(
         preferredAuthMethodId?.takeIf { it.isNotBlank() }?.let { methodId ->
             Spacer(modifier = Modifier.height(12.dp))
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surfaceContainerLow,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -369,7 +372,11 @@ private fun ServerAuthSection(
                         style = MaterialTheme.typography.bodyMediumEmphasized,
                     )
                     if (isEditMode) {
-                        OutlinedButton(onClick = clearPreferredAuthMethod, modifier = Modifier.handCursor()) {
+                        OutlinedButton(
+                            shape = MaterialTheme.shapes.extraSmall,
+                            onClick = clearPreferredAuthMethod,
+                            modifier = Modifier.handCursor(),
+                        ) {
                             Text(stringResource(R.string.serverlist_add_server_clear_auth))
                         }
                     }
@@ -392,7 +399,7 @@ private fun SaveServerButton(
         onClick = onSave,
         modifier = Modifier.widthIn(min = 240.dp).height(56.dp).handCursor(enabled = !isLoading),
         enabled = !isLoading,
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.medium,
         colors =
             ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
@@ -434,7 +441,7 @@ private fun SaveServerButton(
 @Composable
 internal fun WarningSurface(message: String) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.secondaryContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -502,7 +509,7 @@ private fun ProtocolOption(
 
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
+        shape = MaterialTheme.shapes.medium,
         color = containerColor,
         contentColor = contentColor,
         border = BorderStroke(1.dp, borderColor),
@@ -554,7 +561,7 @@ internal fun SectionCard(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 0.dp,
     ) {
@@ -570,7 +577,7 @@ internal fun SectionCard(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.primaryContainer,
                     modifier = Modifier.size(36.dp),
                 ) {

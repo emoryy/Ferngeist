@@ -1,5 +1,6 @@
 package com.tamimarafat.ferngeist.feature.sessionlist.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -18,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.tamimarafat.ferngeist.core.common.ui.handCursor
 import com.tamimarafat.ferngeist.feature.sessionlist.R
 
@@ -52,6 +54,8 @@ internal fun SessionActionsMenu(
         onDelete?.let { delete ->
             if (itemCount > 0) Spacer(Modifier.height(MenuDefaults.GroupSpacing))
             DropdownMenuGroup(
+                shadowElevation = 0.dp,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 shapes = MenuDefaults.groupShape(groupCount - 1, groupCount),
                 interactionSource = if (itemCount == 0) interactionSource else null,
             ) {
@@ -88,6 +92,8 @@ private fun StandardSessionActions(
 ) {
     val itemCount = listOfNotNull(onDisconnect, onRemoveWorktree).size
     DropdownMenuGroup(
+        shadowElevation = 0.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         shapes = MenuDefaults.groupShape(0, groupCount),
         interactionSource = interactionSource,
     ) {

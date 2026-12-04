@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
@@ -352,7 +353,7 @@ private fun QuoteBlock(
                 .fillMaxWidth()
                 .background(
                     color = MarkdownTheme.colors.surfaceMuted.copy(alpha = 0.45f),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = MaterialTheme.shapes.medium,
                 ).padding(12.dp)
                 // Drawn, not measured: a full-height bar sized by intrinsics crashes on the
                 // BoxWithConstraints inside quoted paragraphs and tables.
@@ -396,11 +397,11 @@ private fun CodeBlock(
                 .fillMaxWidth()
                 .background(
                     color = MarkdownTheme.colors.surfaceMuted.copy(alpha = 0.55f),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = MaterialTheme.shapes.medium,
                 ).border(
                     width = 1.dp,
                     color = MarkdownTheme.colors.borderMuted.copy(alpha = 0.75f),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = MaterialTheme.shapes.medium,
                 ).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

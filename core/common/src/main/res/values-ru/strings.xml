@@ -77,4 +77,9 @@
     <string name="common_auth_cmd">Команда: %1$s</string>
     <string name="common_auth_env_instructions">Установите эти переменные окружения перед запуском агента, затем переподключитесь, чтобы повторить попытку аутентификации.</string>
     <string name="common_auth_optional_suffix"> (опционально)</string>
+    <string name="common_theme">Тема</string>
+    <string name="common_theme_mode_system">Системная</string>
+    <string name="common_theme_mode_light">Светлая</string>
+    <string name="common_theme_mode_dark">Тёмная</string>
+    <string name="common_done">Готово</string>
 </resources>

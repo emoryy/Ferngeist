@@ -43,7 +43,11 @@ internal fun RemoveWorktreeDialog(
             }
         },
         dismissButton = {
-            OutlinedButton(onClick = onDismiss, modifier = Modifier.handCursor()) {
+            OutlinedButton(
+                shape = MaterialTheme.shapes.extraSmall,
+                onClick = onDismiss,
+                modifier = Modifier.handCursor(),
+            ) {
                 Text(stringResource(R.string.sessionlist_cwd_cancel))
             }
         },

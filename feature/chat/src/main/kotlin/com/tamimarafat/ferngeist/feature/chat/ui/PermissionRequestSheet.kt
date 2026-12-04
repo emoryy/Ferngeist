@@ -180,6 +180,7 @@ private fun PermissionRequestOptions(
                 )
             } else {
                 OutlinedButton(
+                    shape = MaterialTheme.shapes.extraSmall,
                     onClick = { onGrantPermission(request.toolCallId, option.id) },
                     modifier = Modifier.fillMaxWidth().handCursor(),
                 ) {
@@ -255,6 +256,7 @@ private fun PermissionRequestActions(
             horizontalArrangement = Arrangement.End,
         ) {
             Button(
+                shape = MaterialTheme.shapes.extraSmall,
                 onClick = { selectedOptionId?.let(onSubmit) },
                 enabled = selectedOptionId != null,
                 modifier = Modifier.handCursor(enabled = selectedOptionId != null),

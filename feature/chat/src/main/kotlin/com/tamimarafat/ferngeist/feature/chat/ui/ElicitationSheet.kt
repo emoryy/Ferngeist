@@ -172,6 +172,7 @@ private fun FormElicitationSheet(
                 Text(stringResource(R.string.chat_cancel))
             }
             Button(
+                shape = MaterialTheme.shapes.extraSmall,
                 onClick = { onSubmit(request.key, values.toMap()) },
                 enabled = canSubmit,
                 modifier = Modifier.handCursor(enabled = canSubmit),
@@ -481,7 +482,11 @@ private fun UrlElicitationSheet(
             TextButton(onClick = { onCancel(request.key) }, modifier = Modifier.handCursor()) {
                 Text(stringResource(R.string.chat_cancel))
             }
-            Button(onClick = { onOpenUrl(request) }, modifier = Modifier.handCursor()) {
+            Button(
+                shape = MaterialTheme.shapes.extraSmall,
+                onClick = { onOpenUrl(request) },
+                modifier = Modifier.handCursor(),
+            ) {
                 Text(stringResource(R.string.chat_elicitation_open_link))
             }
         }

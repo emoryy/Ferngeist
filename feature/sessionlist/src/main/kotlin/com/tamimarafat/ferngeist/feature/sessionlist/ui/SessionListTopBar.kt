@@ -70,7 +70,11 @@ internal fun SessionListTopBar(
                 },
                 navigationIcon = {
                     if (showBackButton) {
-                        FilledTonalIconButton(onClick = onNavigateBack, modifier = Modifier.handCursor()) {
+                        FilledTonalIconButton(
+                            shape = MaterialTheme.shapes.extraSmall,
+                            onClick = onNavigateBack,
+                            modifier = Modifier.handCursor(),
+                        ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription =
@@ -114,7 +118,11 @@ internal fun SessionListTopBar(
         subtitle = { filterChips() },
         navigationIcon = {
             if (showBackButton) {
-                FilledTonalIconButton(onClick = onNavigateBack, modifier = Modifier.handCursor()) {
+                FilledTonalIconButton(
+                    shape = MaterialTheme.shapes.extraSmall,
+                    onClick = onNavigateBack,
+                    modifier = Modifier.handCursor(),
+                ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription =

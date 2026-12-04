@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.QrCodeScanner
@@ -128,7 +127,7 @@ private fun linkified(text: String): AnnotatedString {
 private fun CommandBlock(command: String) {
     val copyState = rememberCopyState()
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
     ) {
         Row(
@@ -174,6 +173,7 @@ internal fun ImportPairingStep(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (booleanResource(R.bool.serverlist_qr_scan_available)) {
             Button(
+                shape = MaterialTheme.shapes.extraSmall,
                 onClick = onScanQr,
                 modifier = Modifier.fillMaxWidth().height(56.dp).handCursor(),
             ) {

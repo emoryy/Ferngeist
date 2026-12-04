@@ -42,7 +42,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
@@ -153,7 +152,6 @@ internal val collapsedComposerHeight = FloatingToolbarDefaults.ContainerSize
 // M3 FAB sizes. The library keeps its size tokens, and the toolbar-to-FAB gap, internal.
 internal val mediumComposerFabSize = 80.dp
 private val compactComposerFabSize = 56.dp
-private val composerFabCornerRadius = 20.dp
 private val toolbarToFabGap = 8.dp
 private const val COMPOSER_CONTAINER_KEY = "composer-container"
 private val composerPanelPadding = 12.dp
@@ -502,8 +500,7 @@ private fun ComposerPanel(
     val fillEditor = dragHeight != 0.dp
     val progress = backProgress()
     Surface(
-        // The panel's corner, easing to the FAB's as a back gesture shrinks it toward one.
-        shape = RoundedCornerShape(lerp(28.dp, composerFabCornerRadius, progress)),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainer,
         contentColor = MaterialTheme.colorScheme.onSurface,
         modifier =
@@ -564,7 +561,7 @@ private fun ComposerFab(
         // one high-emphasis action and has to stand out against the pale toolbar beside it.
         FloatingActionButton(
             onClick = onClick,
-            shape = RoundedCornerShape(composerFabCornerRadius),
+            shape = MaterialTheme.shapes.medium,
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
             modifier =

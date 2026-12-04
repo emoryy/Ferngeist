@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material3.Icon
@@ -37,7 +36,7 @@ fun RefBadge(
     truncate: Boolean = true,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(percent = 50)
+    val shape = MaterialTheme.shapes.extraSmall
     val (container, content) =
         when {
             ref.isHead -> colors.primaryContainer to colors.onPrimaryContainer
@@ -80,7 +79,7 @@ fun String.ellipsize(max: Int): String = if (length <= max) this else take(max -
 @Composable
 fun MoreRefsBadge(count: Int) {
     Surface(
-        shape = RoundedCornerShape(percent = 50),
+        shape = MaterialTheme.shapes.extraSmall,
         color = MaterialTheme.colorScheme.surfaceVariant,
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
     ) {

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -92,7 +91,11 @@ fun AddCustomAgentScreen(
                     )
                 },
                 navigationIcon = {
-                    FilledTonalIconButton(onClick = onNavigateBack, modifier = Modifier.handCursor()) {
+                    FilledTonalIconButton(
+                        shape = MaterialTheme.shapes.extraSmall,
+                        onClick = onNavigateBack,
+                        modifier = Modifier.handCursor(),
+                    ) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.serverlist_back_desc),
@@ -165,7 +168,7 @@ private fun AddCustomAgentContent(
                         placeholder = { Text(stringResource(R.string.serverlist_custom_agent_name_placeholder)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = MaterialTheme.shapes.medium,
                         colors = sectionTextFieldColors(),
                     )
                     OutlinedTextField(
@@ -175,7 +178,7 @@ private fun AddCustomAgentContent(
                         placeholder = { Text(stringResource(R.string.serverlist_custom_agent_hint_placeholder)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = MaterialTheme.shapes.medium,
                         colors = sectionTextFieldColors(),
                     )
                 }
@@ -195,7 +198,7 @@ private fun AddCustomAgentContent(
                         supportingText = { Text(stringResource(R.string.serverlist_custom_agent_command_support)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = MaterialTheme.shapes.medium,
                         colors = sectionTextFieldColors(),
                     )
                     OutlinedTextField(
@@ -206,7 +209,7 @@ private fun AddCustomAgentContent(
                         supportingText = { Text(stringResource(R.string.serverlist_custom_agent_arguments_support)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = MaterialTheme.shapes.medium,
                         colors = sectionTextFieldColors(),
                     )
                     WarningSurface(stringResource(R.string.serverlist_custom_agent_warning))
@@ -232,7 +235,7 @@ private fun AddCustomAgentButton(
         onClick = onSubmit,
         modifier = Modifier.widthIn(min = 240.dp).height(56.dp).handCursor(enabled = !isSubmitting),
         enabled = !isSubmitting,
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.medium,
         colors =
             ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,

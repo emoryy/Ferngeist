@@ -1,65 +1,74 @@
 package com.tamimarafat.ferngeist.ui.theme
 
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import com.tamimarafat.ferngeist.core.common.ui.typography.brandFontFamily
-import com.tamimarafat.ferngeist.core.common.ui.typography.plainFontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Typography as MaterialTypography
 
-/** Epilogue sets wider than Roboto, so Roboto's positive tracking leaves its text airy. */
-private const val PLAIN_TRACKING = 0.4f
+/** Emphasis is one step heavier than the role's base weight, and at least semibold. */
+private const val EMPHASIS_STEP = 100
+
+private fun TextStyle.sized(
+    size: TextUnit,
+    line: TextUnit,
+    weight: FontWeight,
+) = copy(fontSize = size, lineHeight = line, fontWeight = weight, letterSpacing = 0.sp)
+
+private fun TextStyle.emphasized() =
+    copy(
+        fontWeight =
+            FontWeight(
+                maxOf((fontWeight ?: FontWeight.Normal).weight + EMPHASIS_STEP, FontWeight.SemiBold.weight),
+            ),
+    )
 
 /**
- * Display, headline and title large take the brand face; the rest takes the plain face. Title
- * large is the collapsed top app bar title: sharing the headline's family keeps the bar's lerp
- * smooth, because a family change cannot interpolate and would jump mid-collapse. Map the
- * emphasized roles too, so they use the same family as the base scale.
+ * A dense scale in the system face: top bar titles 16 sp, list titles 15, body and messages 14,
+ * previews and tool calls 13, metadata 12 (the smallest size). Tracking is zero throughout, as in
+ * the design system the app follows. Display and headline roles are a step smaller than
+ * Material's, since nothing in the app is a hero.
  */
-private fun appTypography(
-    brand: FontFamily,
-    plain: FontFamily,
-): MaterialTypography {
-    fun TextStyle.brand() = copy(fontFamily = brand)
-
-    fun TextStyle.plain() = copy(fontFamily = plain, letterSpacing = letterSpacing * PLAIN_TRACKING)
-
-    return with(MaterialTypography()) {
+private fun fernTypography(): MaterialTypography =
+    with(MaterialTypography()) {
+        val headlineLarge = headlineLarge.sized(24.sp, 30.sp, FontWeight.Normal)
+        val headlineMedium = headlineMedium.sized(20.sp, 26.sp, FontWeight.Normal)
+        val headlineSmall = headlineSmall.sized(18.sp, 24.sp, FontWeight.Medium)
+        val titleLarge = titleLarge.sized(16.sp, 20.sp, FontWeight.SemiBold)
+        val titleMedium = titleMedium.sized(15.sp, 20.sp, FontWeight.SemiBold)
+        val titleSmall = titleSmall.sized(14.sp, 20.sp, FontWeight.SemiBold)
+        val bodyLarge = bodyLarge.sized(14.sp, 20.sp, FontWeight.Normal)
+        val bodyMedium = bodyMedium.sized(14.sp, 20.sp, FontWeight.Normal)
+        val bodySmall = bodySmall.sized(13.sp, 18.sp, FontWeight.Normal)
+        val labelLarge = labelLarge.sized(14.sp, 20.sp, FontWeight.Medium)
+        val labelMedium = labelMedium.sized(12.sp, 16.sp, FontWeight.Medium)
+        val labelSmall = labelSmall.sized(12.sp, 16.sp, FontWeight.Medium)
         copy(
-            displayLarge = displayLarge.brand(),
-            displayMedium = displayMedium.brand(),
-            displaySmall = displaySmall.brand(),
-            headlineLarge = headlineLarge.brand(),
-            headlineMedium = headlineMedium.brand(),
-            headlineSmall = headlineSmall.brand(),
-            titleLarge = titleLarge.brand(),
-            titleMedium = titleMedium.plain(),
-            titleSmall = titleSmall.plain(),
-            bodyLarge = bodyLarge.plain(),
-            bodyMedium = bodyMedium.plain(),
-            bodySmall = bodySmall.plain(),
-            labelLarge = labelLarge.plain(),
-            labelMedium = labelMedium.plain(),
-            labelSmall = labelSmall.plain(),
-            displayLargeEmphasized = displayLargeEmphasized.brand(),
-            displayMediumEmphasized = displayMediumEmphasized.brand(),
-            displaySmallEmphasized = displaySmallEmphasized.brand(),
-            headlineLargeEmphasized = headlineLargeEmphasized.brand(),
-            headlineMediumEmphasized = headlineMediumEmphasized.brand(),
-            headlineSmallEmphasized = headlineSmallEmphasized.brand(),
-            titleLargeEmphasized = titleLargeEmphasized.brand(),
-            titleMediumEmphasized = titleMediumEmphasized.plain(),
-            titleSmallEmphasized = titleSmallEmphasized.plain(),
-            bodyLargeEmphasized = bodyLargeEmphasized.plain(),
-            bodyMediumEmphasized = bodyMediumEmphasized.plain(),
-            bodySmallEmphasized = bodySmallEmphasized.plain(),
-            labelLargeEmphasized = labelLargeEmphasized.plain(),
-            labelMediumEmphasized = labelMediumEmphasized.plain(),
-            labelSmallEmphasized = labelSmallEmphasized.plain(),
+            headlineLarge = headlineLarge,
+            headlineMedium = headlineMedium,
+            headlineSmall = headlineSmall,
+            titleLarge = titleLarge,
+            titleMedium = titleMedium,
+            titleSmall = titleSmall,
+            bodyLarge = bodyLarge,
+            bodyMedium = bodyMedium,
+            bodySmall = bodySmall,
+            labelLarge = labelLarge,
+            labelMedium = labelMedium,
+            labelSmall = labelSmall,
+            headlineLargeEmphasized = headlineLarge.emphasized(),
+            headlineMediumEmphasized = headlineMedium.emphasized(),
+            headlineSmallEmphasized = headlineSmall.emphasized(),
+            titleLargeEmphasized = titleLarge.emphasized(),
+            titleMediumEmphasized = titleMedium.emphasized(),
+            titleSmallEmphasized = titleSmall.emphasized(),
+            bodyLargeEmphasized = bodyLarge.emphasized(),
+            bodyMediumEmphasized = bodyMedium.emphasized(),
+            bodySmallEmphasized = bodySmall.emphasized(),
+            labelLargeEmphasized = labelLarge.emphasized(),
+            labelMediumEmphasized = labelMedium.emphasized(),
+            labelSmallEmphasized = labelSmall.emphasized(),
         )
     }
-}
 
-private val lightTypography = appTypography(brandFontFamily(dark = false), plainFontFamily(dark = false))
-private val darkTypography = appTypography(brandFontFamily(dark = true), plainFontFamily(dark = true))
-
-fun appTypography(dark: Boolean): MaterialTypography = if (dark) darkTypography else lightTypography
+val appTypography: MaterialTypography = fernTypography()

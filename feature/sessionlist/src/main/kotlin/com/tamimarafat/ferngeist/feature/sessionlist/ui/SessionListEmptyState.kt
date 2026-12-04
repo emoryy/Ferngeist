@@ -7,9 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,7 +71,6 @@ private fun EmptySessionList(
             icon = Icons.Rounded.Forum,
             medallionContainer = MaterialTheme.colorScheme.primaryContainer,
             medallionContent = MaterialTheme.colorScheme.onPrimaryContainer,
-            medallionShape = MaterialShapes.Cookie9Sided.toShape(),
             ctaLabel = stringResource(R.string.sessionlist_empty_action),
             onCta = onCreateSession,
             ctaIsHero = true,

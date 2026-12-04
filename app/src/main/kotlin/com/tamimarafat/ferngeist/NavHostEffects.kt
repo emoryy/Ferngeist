@@ -12,6 +12,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -206,6 +207,7 @@ internal fun LocalNetworkPermissionGate(content: @Composable () -> Unit) {
         text = { Text(stringResource(R.string.local_network_body)) },
         confirmButton = {
             Button(
+                shape = MaterialTheme.shapes.extraSmall,
                 onClick = {
                     if (deniedForGood) {
                         context.startActivity(

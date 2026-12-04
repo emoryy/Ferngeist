@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LocalContentColor
@@ -157,7 +156,7 @@ private const val HISTORY_TAB = 1
 @Composable
 private fun GitHistoryCountBadge(total: Int) {
     Surface(
-        shape = RoundedCornerShape(percent = 50),
+        shape = MaterialTheme.shapes.extraSmall,
         color = LocalContentColor.current.copy(alpha = 0.15f),
         contentColor = LocalContentColor.current,
     ) {
@@ -394,7 +393,7 @@ private fun GitCommitRow(
         Spacer(Modifier.width(8.dp))
         // The card sits beside the graph so the lane lines run unbroken between rows.
         Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = MaterialTheme.shapes.medium,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier =
                 Modifier
@@ -614,7 +613,7 @@ private fun GitDayCountBadge(commits: Int) {
     // Read out after the day's label, which the number alone could not explain.
     val description = pluralStringResource(R.plurals.chat_git_day_commits, commits, commits)
     Surface(
-        shape = RoundedCornerShape(percent = 50),
+        shape = MaterialTheme.shapes.extraSmall,
         color = color.copy(alpha = 0.15f),
         contentColor = color,
     ) {
