@@ -141,6 +141,20 @@ class MessageRunsTest {
         assertTrue(blocks[1] is SegmentBlock.Single)
     }
 
+    @Test
+    fun aCompactionStandsAloneAndSplitsTheProseAndActivityAroundIt() {
+        val segments =
+            listOf(segment("m0", AssistantSegment.Kind.MESSAGE, "before")) +
+                calls("c0") +
+                segment("k0", AssistantSegment.Kind.COMPACTION, "") +
+                calls("c1") +
+                segment("m1", AssistantSegment.Kind.MESSAGE, "after")
+        val blocks = segments.displayBlocks()
+
+        assertEquals(listOf("m0", "c0", "k0", "c1", "m1"), blocks.map { it.key })
+        assertTrue(blocks[2] is SegmentBlock.Single)
+    }
+
     private fun calls(vararg ids: String) = ids.map { segment(it, AssistantSegment.Kind.TOOL_CALL, "") }
 
     private fun chunks(vararg texts: String) =

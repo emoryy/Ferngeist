@@ -21,6 +21,12 @@
     <string name="chat_reasoning">Razonamiento</string>
     <string name="chat_show_reasoning">Mostrar razonamiento</string>
     <string name="chat_reasoning_desc">Mostrar razonamiento</string>
+    <string name="chat_compaction_completed">Contexto compactado</string>
+    <string name="chat_compaction_in_progress">Compactando el contexto…</string>
+    <string name="chat_compaction_failed">Falló la compactación del contexto</string>
+    <string name="chat_compaction_cancelled">Compactación del contexto cancelada</string>
+    <string name="chat_compaction_show_summary">Mostrar resumen</string>
+    <string name="chat_compaction_hide_summary">Ocultar resumen</string>
     <string name="chat_plan_desc">Plan</string>
     <string name="chat_completed_desc">Completado</string>
     <string name="chat_error_desc">Error</string>

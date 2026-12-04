@@ -22,7 +22,7 @@ import java.io.OutputStream
  * Bump when [SavedSessionState]'s shape or a field's meaning changes incompatibly: the version is
  * part of the state file's name, so an older file is never read and costs only a full load.
  */
-internal const val SAVED_STATE_FORMAT_VERSION = 7
+internal const val SAVED_STATE_FORMAT_VERSION = 8
 
 /**
  * The saved chat state's file format, so a chat draws at once after process death. Every

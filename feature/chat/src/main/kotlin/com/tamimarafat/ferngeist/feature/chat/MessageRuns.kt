@@ -83,8 +83,8 @@ internal sealed interface SegmentBlock {
  *
  * Adjacent MESSAGE segments become one [SegmentBlock.Run]. A span of adjacent THOUGHT and TOOL_CALL
  * segments becomes one [SegmentBlock.Group] if it holds a call, or a THOUGHT run if it is reasoning
- * alone. Adjacent RESOURCE_LINK segments become one [SegmentBlock.LinkRow]. PLAN and IMAGE segments
- * render on their own as [SegmentBlock.Single]. Order is preserved so a turn
+ * alone. Adjacent RESOURCE_LINK segments become one [SegmentBlock.LinkRow]. PLAN, IMAGE and
+ * COMPACTION segments render on their own as [SegmentBlock.Single]. Order is preserved so a turn
  * that interleaves reasoning, prose and tool calls still reads the way the agent produced it.
  */
 internal fun List<AssistantSegment>.displayBlocks(): List<SegmentBlock> {
@@ -108,9 +108,12 @@ internal fun List<AssistantSegment>.displayBlocks(): List<SegmentBlock> {
 
 private val activityKinds = setOf(AssistantSegment.Kind.THOUGHT, AssistantSegment.Kind.TOOL_CALL)
 
+private val standaloneKinds =
+    setOf(AssistantSegment.Kind.PLAN, AssistantSegment.Kind.CONTENT, AssistantSegment.Kind.COMPACTION)
+
 private fun List<AssistantSegment>.spanEnd(start: Int): Int {
     val kind = this[start].kind
-    if (kind == AssistantSegment.Kind.PLAN || kind == AssistantSegment.Kind.CONTENT) return start + 1
+    if (kind in standaloneKinds) return start + 1
     var end = start + 1
     while (end < size && continuesSpan(kind, this[end].kind)) {
         end++

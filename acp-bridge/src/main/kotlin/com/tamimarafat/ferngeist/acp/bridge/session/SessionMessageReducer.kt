@@ -9,11 +9,13 @@ import com.tamimarafat.ferngeist.core.model.AcpPermissionOption
 import com.tamimarafat.ferngeist.core.model.AssistantSegment
 import com.tamimarafat.ferngeist.core.model.CachedBlob
 import com.tamimarafat.ferngeist.core.model.ChatMessage
+import com.tamimarafat.ferngeist.core.model.CompactionDisplay
 import com.tamimarafat.ferngeist.core.model.ToolCallDisplay
 import com.tamimarafat.ferngeist.core.model.content
 import com.tamimarafat.ferngeist.core.model.content.chatResourceLink
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.mutate
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.collections.immutable.toPersistentMap
 import kotlinx.serialization.Serializable
@@ -120,6 +122,8 @@ object SessionMessageReducer {
                     messages = updatePlan(messages, event.entries, event.timestampMs, nowMs),
                     toolCallIndex = toolCallIndex,
                 )
+            is AppSessionEvent.CompactionUpdated ->
+                ReducerResult(messages = upsertCompaction(messages, event, nowMs), toolCallIndex = toolCallIndex)
             is AppSessionEvent.TurnComplete ->
                 ReducerResult(
                     messages = failUnfinishedToolCalls(finishStreaming(messages)),
@@ -310,6 +314,64 @@ object SessionMessageReducer {
                 isStreaming = true,
             )
         return mutableMessages.build()
+    }
+
+    /**
+     * A compaction notice patches the compaction it names, wherever it is in the transcript;
+     * an unknown id appends one to the trailing reply, or to a new one after a prompt. It never
+     * opens a reply for streaming: a compaction between turns is no sign the agent is working.
+     */
+    private fun upsertCompaction(
+        messages: List<ChatMessage>,
+        event: AppSessionEvent.CompactionUpdated,
+        nowMs: Long?,
+    ): List<ChatMessage> {
+        for (messageIndex in messages.indices.reversed()) {
+            val message = messages[messageIndex]
+            val segmentIndex = message.segments.indexOfFirst { it.compaction?.compactionId == event.compactionId }
+            if (segmentIndex == -1) continue
+            val segment = message.segments[segmentIndex]
+            val compaction = checkNotNull(segment.compaction)
+            val patched =
+                compaction.copy(
+                    status = event.status ?: compaction.status,
+                    summary = event.summary.applyTo(compaction.summary),
+                    error = event.error.applyTo(compaction.error),
+                )
+            return messages
+                .mutableCopy()
+                .apply {
+                    this[messageIndex] =
+                        message.copy(
+                            segments = message.segments.replacingAt(segmentIndex, segment.copy(compaction = patched)),
+                        )
+                }.build()
+        }
+        val segment =
+            AssistantSegment(
+                kind = AssistantSegment.Kind.COMPACTION,
+                compaction =
+                    CompactionDisplay(
+                        compactionId = event.compactionId,
+                        status = event.status ?: CompactionDisplay.Status.IN_PROGRESS,
+                        summary = event.summary.applyTo(null),
+                        error = event.error.applyTo(null),
+                    ),
+                receivedAtMs = nowMs,
+            )
+        val last = messages.lastOrNull()
+        return if (last?.role == ChatMessage.Role.ASSISTANT) {
+            messages
+                .mutableCopy()
+                .apply {
+                    this[lastIndex] =
+                        last.copy(
+                            segments = last.segments.adding(segment),
+                        )
+                }.build()
+        } else {
+            messages + ChatMessage(role = ChatMessage.Role.ASSISTANT, segments = persistentListOf(segment))
+        }
     }
 
     private fun upsertToolCall(

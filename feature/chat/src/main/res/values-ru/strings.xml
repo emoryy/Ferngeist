@@ -25,6 +25,12 @@
     <string name="chat_reasoning">Рассуждение</string>
     <string name="chat_show_reasoning">Показать рассуждение</string>
     <string name="chat_reasoning_desc">Показать рассуждение</string>
+    <string name="chat_compaction_completed">Контекст сжат</string>
+    <string name="chat_compaction_in_progress">Сжатие контекста…</string>
+    <string name="chat_compaction_failed">Не удалось сжать контекст</string>
+    <string name="chat_compaction_cancelled">Сжатие контекста отменено</string>
+    <string name="chat_compaction_show_summary">Показать сводку</string>
+    <string name="chat_compaction_hide_summary">Скрыть сводку</string>
     <string name="chat_plan_desc">План</string>
     <string name="chat_completed_desc">Завершено</string>
     <string name="chat_error_desc">Ошибка</string>

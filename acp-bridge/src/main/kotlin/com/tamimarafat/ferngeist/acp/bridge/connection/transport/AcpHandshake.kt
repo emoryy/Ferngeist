@@ -19,6 +19,7 @@ import com.tamimarafat.ferngeist.acp.bridge.connection.AcpManagerEvent
 import com.tamimarafat.ferngeist.acp.bridge.connection.AcpTransportListener
 import com.tamimarafat.ferngeist.acp.bridge.connection.AgentInfo
 import com.tamimarafat.ferngeist.acp.bridge.connection.AuthEnvVarInfo
+import com.tamimarafat.ferngeist.acp.bridge.connection.COMPACTION_CAPABILITY_META_KEY
 import com.tamimarafat.ferngeist.acp.bridge.connection.RpcDirection
 import com.tamimarafat.ferngeist.acp.bridge.connection.callbacks.withSteeringMeta
 import com.tamimarafat.ferngeist.acp.bridge.connection.formatAcpErrorMessage
@@ -28,6 +29,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.putJsonObject
 
 /** Runs ACP initialization and authentication against the currently owned socket client. */
 internal class AcpHandshake(
@@ -63,6 +66,7 @@ internal class AcpHandshake(
                                                 form = ElicitationFormCapabilities(),
                                                 url = ElicitationUrlCapabilities(),
                                             ),
+                                        _meta = buildJsonObject { putJsonObject(COMPACTION_CAPABILITY_META_KEY) {} },
                                     ),
                                 implementation = Implementation(name = "Ferngeist", version = "1.0.0"),
                             ),

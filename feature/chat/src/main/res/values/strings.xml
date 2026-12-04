@@ -58,6 +58,12 @@
     <string name="chat_reasoning">Reasoning</string>
     <string name="chat_show_reasoning">Show Reasoning</string>
     <string name="chat_reasoning_desc">Show reasoning</string>
+    <string name="chat_compaction_completed">Context compacted</string>
+    <string name="chat_compaction_in_progress">Compacting context…</string>
+    <string name="chat_compaction_failed">Context compaction failed</string>
+    <string name="chat_compaction_cancelled">Context compaction cancelled</string>
+    <string name="chat_compaction_show_summary">Show summary</string>
+    <string name="chat_compaction_hide_summary">Hide summary</string>
     <string name="chat_plan_desc">Plan</string>
     <string name="chat_completed_desc">Completed</string>
     <string name="chat_error_desc">Error</string>

@@ -21,6 +21,12 @@
     <string name="chat_reasoning">যুক্তি</string>
     <string name="chat_show_reasoning">যুক্তি দেখুন</string>
     <string name="chat_reasoning_desc">যুক্তি দেখুন</string>
+    <string name="chat_compaction_completed">কনটেক্সট সংকুচিত হয়েছে</string>
+    <string name="chat_compaction_in_progress">কনটেক্সট সংকুচিত করা হচ্ছে…</string>
+    <string name="chat_compaction_failed">কনটেক্সট সংকোচন ব্যর্থ হয়েছে</string>
+    <string name="chat_compaction_cancelled">কনটেক্সট সংকোচন বাতিল হয়েছে</string>
+    <string name="chat_compaction_show_summary">সারাংশ দেখুন</string>
+    <string name="chat_compaction_hide_summary">সারাংশ লুকান</string>
     <string name="chat_plan_desc">পরিকল্পনা</string>
     <string name="chat_completed_desc">সম্পন্ন</string>
     <string name="chat_error_desc">ত্রুটি</string>

@@ -40,7 +40,7 @@ internal object AcpSessionUpdateMapper {
             is SessionUpdate.ConfigOptionUpdate -> mapConfigOptionUpdate(update)
             is SessionUpdate.SessionInfoUpdate -> mapSessionInfoUpdate(update)
             is SessionUpdate.PlanUpdateV2 -> mapPlanUpdateV2(update)
-            else -> AppSessionEvent.Unknown(update.toString())
+            is SessionUpdate.UnknownSessionUpdate -> update.toEvent()
         }
 
     @OptIn(UnstableApi::class)

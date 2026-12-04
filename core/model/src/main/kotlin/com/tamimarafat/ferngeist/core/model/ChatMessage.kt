@@ -79,6 +79,7 @@ data class AssistantSegment(
     val planEntries: List<PlanEntry>? = null,
     /** `elapsedRealtime` the segment arrived at; null for hydrated history. */
     val receivedAtMs: Long? = null,
+    val compaction: CompactionDisplay? = null,
 ) {
     enum class Kind {
         MESSAGE,
@@ -89,6 +90,25 @@ data class AssistantSegment(
 
         /** Any other block (image, audio, embedded resource, web link); its type picks the renderer. */
         CONTENT,
+
+        /** The agent compacted its context (ACP `compaction_update`); [compaction] holds it. */
+        COMPACTION,
+    }
+}
+
+/** A context compaction: the agent's id for it, its ACP status, and the summary it left, if any. */
+@Serializable
+data class CompactionDisplay(
+    val compactionId: String,
+    val status: Status = Status.COMPLETED,
+    val summary: String? = null,
+    val error: String? = null,
+) {
+    enum class Status {
+        IN_PROGRESS,
+        COMPLETED,
+        FAILED,
+        CANCELLED,
     }
 }
 

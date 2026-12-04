@@ -10,6 +10,7 @@ import com.tamimarafat.ferngeist.acp.bridge.connection.AcpConnection
 import com.tamimarafat.ferngeist.core.model.CachedBlob
 import com.tamimarafat.ferngeist.core.model.ChatFileData
 import com.tamimarafat.ferngeist.core.model.ChatImageData
+import com.tamimarafat.ferngeist.core.model.CompactionDisplay
 import com.tamimarafat.ferngeist.core.model.PromptExtras
 import com.tamimarafat.ferngeist.core.model.SteerOutcome
 import com.tamimarafat.ferngeist.core.model.blob.EmbeddedBlobStore
@@ -307,6 +308,26 @@ class SessionBridge(
     }
 }
 
+/** ACP patch semantics for an optional text field: omitted keeps it, null clears it. */
+sealed interface TextPatch {
+    data object Keep : TextPatch
+
+    data class Set(
+        val text: String?,
+    ) : TextPatch
+
+    data class Append(
+        val text: String,
+    ) : TextPatch
+
+    fun applyTo(current: String?): String? =
+        when (this) {
+            Keep -> current
+            is Set -> text
+            is Append -> current.orEmpty() + text
+        }
+}
+
 sealed interface AppSessionEvent {
     companion object {
         /** Local stop reason for a turn the user cancelled whose stream died before the agent's reply. */
@@ -437,6 +458,18 @@ sealed interface AppSessionEvent {
     data class SessionInfoUpdated(
         val title: String?,
         val updatedAt: String?,
+    ) : AppSessionEvent
+
+    /**
+     * An ACP context compaction notice: a `compaction_update` upsert, whose [summary] and [error]
+     * patch the stored ones, or a `compaction_summary_chunk`, which appends to the summary and
+     * carries no [status].
+     */
+    data class CompactionUpdated(
+        val compactionId: String,
+        val status: CompactionDisplay.Status? = null,
+        val summary: TextPatch = TextPatch.Keep,
+        val error: TextPatch = TextPatch.Keep,
     ) : AppSessionEvent
 
     /**
